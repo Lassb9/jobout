@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job out · Emplois en Europe hors de France</title>
+<meta name="description" content="Trouvez un emploi en Europe hors de France : de vraies offres en Espagne, Irlande, Portugal, Suisse, Belgique et plus, du job sans diplôme au poste d'expert. Questionnaire en 4 étapes, gratuit et sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Job out · Quels emplois en Europe sont faits pour vous ?">
+<meta property="og:description" content="De vraies offres hors de France, mises à jour chaque jour. 4 questions, 30 secondes, gratuit.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#bfdcf0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE light, calm, optimistic: a fresh start abroad
+   IDEA an open sky over Europe: soft clouds, floating country flags at different depths
+   PICTURE the sky hero with blurred and sharp flag tiles around a glass search card
+   COLOUR sky blue to white ground, ink #111, black pill buttons, green checks, flag colours as the only bright notes
+   TYPE Newsreader serif titles + Geist text
+   LAYOUT centred hero (title, lead, glass card, check pills), then a white list of rounded offer cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#111111,#eef1f5);--mut:light-dark(#5f6670,#9aa3ad);--line:light-dark(#e7eaee,#262c35);--card:light-dark(#ffffff,#151a22);--tint:light-dark(#f3f6fb,#121821);--sky1:light-dark(#bfdcf0,#0b1a2e);--sky2:light-dark(#e3eff7,#13233a);--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+.col{max-width:880px;margin:0 auto;padding:0 max(5vw,16px)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--bg) 100%)}
+.cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,light-dark(#ffffffe6,#ffffff14),transparent);pointer-events:none}
+.tiles{position:absolute;inset:0;pointer-events:none}
+.tile{position:absolute;width:var(--s);height:calc(var(--s)*.75);border-radius:calc(var(--s)*.26);box-shadow:0 10px 24px #0f172a33,inset 0 1px 0 #ffffff80;transform:rotate(var(--r));filter:blur(var(--b))}
+nav{position:relative;z-index:2}
+nav .col{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:1120px}
+.logo{display:flex;align-items:center;gap:9px;font-family:Newsreader,Georgia,serif;font-size:22px;text-decoration:none}
+.logo svg{width:34px;height:34px;filter:drop-shadow(0 6px 10px #0f172a2e)}
+.logo em{font-style:italic}
+.lang{display:flex;background:light-dark(#ffffffb3,#ffffff14);border:1px solid light-dark(#ffffff,#ffffff1f);border-radius:99px;padding:3px;backdrop-filter:blur(8px)}
+.lang button{background:none;border:0;padding:4px 14px;min-height:34px;border-radius:99px;cursor:pointer;color:var(--mut);font-weight:500}
+.lang button[aria-pressed=true]{background:#111;color:#fff}
+header{position:relative;z-index:2;text-align:center;padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,96px)}
+.trust{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin:0 0 18px}
+.trust b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px #1f9d5533}
+h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(40px,6.4vw,66px);line-height:1.04;letter-spacing:-.02em;margin:0 auto;text-wrap:balance;max-width:13em}
+.lead{color:var(--mut);font-size:18px;max-width:34em;margin:16px auto 0;text-wrap:balance}
+.glass{margin:32px auto 0;max-width:640px;background:light-dark(#dbe7fbcc,#1a2432cc);border:1px solid light-dark(#ffffff,#ffffff1f);border-radius:22px;padding:22px;box-shadow:0 24px 60px -20px #0f172a40;backdrop-filter:blur(14px)}
+.glass h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;margin:0 0 14px}
+.search{display:flex;gap:8px;background:var(--card);border-radius:14px;padding:6px 6px 6px 16px;box-shadow:0 1px 2px #0f172a14}
+.search input{flex:1;border:0;background:none;min-height:46px;padding:0}
+.search input:focus{outline:none}
+.search button{background:#111;color:#fff;border:0;border-radius:99px;min-height:46px;padding:0 20px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 2px #00000080,0 10px 20px -10px #000000a0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.chip{background:var(--card);border:1px solid transparent;border-radius:12px;min-height:44px;padding:0 16px;white-space:nowrap;cursor:pointer;font-weight:600;box-shadow:0 1px 2px #0f172a14}
+.chip:hover{border-color:light-dark(#c9d6ea,#2d3846)}
+.chip[aria-pressed=true]{background:#111;color:#fff}
+.checks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.checks li{display:flex;align-items:center;gap:8px;background:light-dark(#ffffffcc,#ffffff12);border-radius:99px;padding:5px 12px 5px 6px;font-size:14px;font-weight:500}
+.checks li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px}
+
+.tools{margin-top:40px;display:grid;gap:10px}
+.tools .search{border:1px solid var(--line)}
+.tools .chips{justify-content:flex-start;margin-top:0}
+.tools .chip{border-color:var(--line);min-height:40px}
+.wstep{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin-bottom:6px}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:5px;border-radius:9px;background:light-dark(#ffffff,#2a3442)}.dots i.on{background:#111}
+:root[data-theme=dark] .dots i.on{background:#fff}
+.back{background:none;border:0;color:var(--mut);cursor:pointer;min-height:36px;padding:0 4px;font-size:14px}
+.back[hidden]{display:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.opt{background:var(--card);border:1px solid transparent;border-radius:14px;min-height:54px;padding:10px 14px;cursor:pointer;font-weight:600;text-align:left;box-shadow:0 1px 2px #0f172a14;line-height:1.3}
+.opt small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px}
+.opt:hover{border-color:light-dark(#9db8e3,#3b4a5e);transform:translateY(-1px)}
+.opt.any{background:#111;color:#fff}.opt.any small{color:#c9cdd3}
+.res{margin-top:40px;background:linear-gradient(135deg,light-dark(#e6f0fb,#14202f),light-dark(#f6f9fd,#111823));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.res h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.res .prof{color:var(--mut);margin:0 0 16px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.tips li{background:var(--card);border-radius:14px;padding:14px 16px;font-size:15px;box-shadow:0 1px 2px #0f172a0f}
+.tips b{display:block;font-size:13px;color:var(--mut);font-weight:500;margin-bottom:2px}
+.ract{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#111;color:#fff;border:0;border-radius:99px;min-height:44px;padding:0 20px;font-weight:600;cursor:pointer}
+.pill.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.score{font-size:13px;font-weight:700;color:#fff;background:var(--ok);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:8px 0 16px}
+.sel{display:flex;flex-wrap:wrap;gap:8px}
+.sel select{border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:40px;padding:0 14px;cursor:pointer;max-width:100%}
+.chk{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:0 14px}
+.chk input{width:16px;height:16px;accent-color:#111}
+.count{color:var(--mut);font-size:14px}
+ul{list-style:none;margin:0;padding:0}
+#list{display:grid;gap:10px;background:var(--tint);border:1px solid var(--line);border-radius:22px;padding:10px}
+.job a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px;background:var(--card);border-radius:14px;text-decoration:none;box-shadow:0 1px 2px #0f172a0f;transition:box-shadow .15s,transform .15s}
+.job a:hover{box-shadow:0 12px 28px -12px #0f172a40;transform:translateY(-1px)}
+.flag{grid-row:1/3;width:48px;height:36px;border-radius:7px;box-shadow:inset 0 0 0 1px #0000001a,inset 0 1px 0 #ffffff80}
+.job h2{font-size:17px;font-weight:600;margin:0;line-height:1.35}
+.job .m{grid-column:2;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:2px 12px}
+.job .r{grid-row:1/3;grid-column:3;display:flex;align-items:center;gap:12px}
+.lvl{font-size:13px;font-weight:500;border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.fr{color:var(--ok);font-weight:500}
+.arrow{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;font-size:15px}
+.empty{padding:48px 0;color:var(--mut);text-align:center}
+.more{display:block;margin:24px auto 0;background:#111;color:#fff;border:0;border-radius:99px;min-height:48px;padding:0 26px;cursor:pointer;font-weight:600;box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 2px #00000080,0 14px 28px -12px #000000a0}
+footer{margin-top:72px;padding:28px 0 44px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer p{margin:0 0 6px}
+@media(max-width:700px){.tiles{display:none}}
+@media(max-width:600px){.job a{grid-template-columns:40px minmax(0,1fr)}.flag{width:40px;height:30px;grid-row:1}.job .m{grid-column:1/3}.job .r{grid-row:auto;grid-column:1/3;justify-content:space-between;margin-top:6px}.search button{padding:0 14px}}
+@media(prefers-reduced-motion:no-preference){.tile.near{animation:float 7s ease-in-out infinite alternate}@keyframes float{to{translate:0 -10px}}}
+</style>
+</head>
+<body>
+<div class="hero">
+<div class="cloud" style="width:620px;height:260px;left:-160px;top:60px"></div>
+<div class="cloud" style="width:520px;height:220px;right:-140px;top:240px"></div>
+<div class="cloud" style="width:900px;height:260px;left:15%;bottom:-120px"></div>
+<div class="tiles" id="tiles" aria-hidden="true"></div>
+<nav><div class="col">
+  <a class="logo" href="#" aria-label="Job out"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8e6"/><stop offset="1" stop-color="#e6f1fa"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#lg1)"/><ellipse cx="22" cy="46" rx="16" ry="7" fill="#fff" opacity=".95"/><ellipse cx="34" cy="43" rx="10" ry="7" fill="#fff" opacity=".95"/><path d="M12 40c8-2 14-7 19-13" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 5"/><path d="M50 12 23 24l9 4 3 10z" fill="#111"/><path d="M50 12 32 28l3 10z" fill="#3b4250"/><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#lg2)"/><rect x="2.5" y="2.5" width="59" height="59" rx="16.5" fill="none" stroke="#fff" stroke-opacity=".8"/></svg><span>Job <em>out</em></span></a>
+  <div class="lang" role="group" aria-label="Langue / Language"><button id="lfr" aria-pressed="true">FR</button><button id="len" aria-pressed="false">EN</button></div>
+</div></nav>
+<header class="col">
+  <p class="trust"><b></b><span id="trust"></span></p>
+  <h1 data-i="title">Quels emplois en Europe sont faits pour vous ?</h1>
+  <p class="lead" data-i="lead">Répondez à 4 questions sur votre métier, votre niveau et vos langues. Nous vous montrons les vraies offres hors de France qui vous correspondent.</p>
+  <div class="glass" id="wiz" aria-live="polite"></div>
+  <ul class="checks"><li data-i="c1">Mis à jour chaque jour</li><li data-i="c2">100 % gratuit</li><li data-i="c3">Sans inscription</li><li data-i="c4">30 secondes</li></ul>
+</header>
+</div>
+
+<main class="col">
+<section class="res" id="res" hidden></section>
+<div class="tools">
+  <form class="search" id="sf" role="search">
+    <input id="q" type="search" data-ip="ph" placeholder="Métier, entreprise, ville" aria-label="Recherche" autocomplete="off">
+    <button type="submit" data-i="go">Rechercher</button>
+  </form>
+  <div class="chips" id="chips" role="group" aria-label="Niveau"></div>
+</div>
+<div class="bar">
+    <div class="sel">
+      <select id="fc" aria-label="Pays"></select>
+      <select id="fs" aria-label="Secteur"></select>
+      <label class="chk"><input type="checkbox" id="ff"><span data-i="frOnly">Francophones recherchés</span></label>
+    </div>
+    <span class="count" id="cnt" aria-live="polite"></span>
+  </div>
+
+  <ul id="list"></ul>
+  <button class="more" id="more" hidden data-i="more">Voir plus d'offres</button>
+</main>
+
+<footer><div class="col">
+  <p data-i="f1">Offres réelles relevées le 11 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.</p>
+  <p data-i="f2">Niveau et secteur sont estimés par Job out à partir de l'intitulé.</p>
+</div></footer>
+
+<script>
+{
+const T={fr:{title:"Quels emplois en Europe sont faits pour vous ?",lead:"Répondez à 4 questions sur votre métier, votre niveau et vos langues. Nous vous montrons les vraies offres hors de France qui vous correspondent.",ask:"Quel poste cherchez-vous ?",c4:"30 secondes",c1:"Mis à jour chaque jour",c2:"100 % gratuit",c3:"Sans inscription",trust:(n,c)=>n+" offres réelles dans "+c+" pays",ph:"Métier, entreprise, ville",go:"Rechercher",frOnly:"Francophones recherchés",more:"Voir plus d'offres",f1:"Offres réelles relevées le 11 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.",f2:"Niveau et secteur sont estimés par Job out à partir de l'intitulé.",allL:"Tous niveaux",allC:"Tous les pays",allS:"Tous les secteurs",n:k=>k+(k>1?" offres":" offre"),ago:d=>d<=0?"Aujourd'hui":d===1?"Hier":"Il y a "+d+" j",frTag:"Francophone",empty:"Aucune offre ne correspond. Essayez un autre mot-clé ou un autre filtre."},
+en:{title:"Which jobs in Europe are right for you?",lead:"Answer 4 questions about your field, level and languages. We show you the real jobs outside France that fit you.",ask:"What job are you looking for?",c4:"30 seconds",c1:"Updated every day",c2:"100% free",c3:"No sign-up",trust:(n,c)=>n+" real jobs in "+c+" countries",ph:"Job, company, city",go:"Search",frOnly:"French speakers wanted",more:"Show more jobs",f1:"Real jobs collected on 11 December 2026 from Indeed, LinkedIn, Workable and employers' career sites. Each link opens the original listing, where you apply directly.",f2:"Level and sector are estimated by Job out from the job title.",allL:"All levels",allC:"All countries",allS:"All sectors",n:k=>k+(k>1?" jobs":" job"),ago:d=>d<=0?"Today":d===1?"Yesterday":d+" days ago",frTag:"French speaker",empty:"No jobs match. Try another keyword or filter."}};
+const LV={nd:["Sans diplôme","No degree needed"],jr:["Débutant","Entry level"],md:["Confirmé","Experienced"],sr:["Expert","Senior / expert"]};
+const SC={hosp:["Hôtellerie-restauration","Hospitality"],log:["Logistique","Logistics"],cs:["Service client","Customer service"],sales:["Vente et marketing","Sales & marketing"],health:["Santé","Healthcare"],fin:["Finance","Finance"],tech:["Tech et IT","Tech & IT"],eng:["Ingénierie","Engineering"],mgmt:["Direction","Management"],edu:["Enseignement","Education"],admin:["Administration et RH","Admin & HR"],svc:["Services et sécurité","Services & security"]};
+const C={EU:["Télétravail (Europe)","Remote (Europe)"],BG:["Bulgarie","Bulgaria"],GR:["Grèce","Greece"],IT:["Italie","Italy"],PL:["Pologne","Poland"],DK:["Danemark","Denmark"],BE:["Belgique","Belgium"],DE:["Allemagne","Germany"],ES:["Espagne","Spain"],IE:["Irlande","Ireland"],LU:["Luxembourg","Luxembourg"],NL:["Pays-Bas","Netherlands"],PT:["Portugal","Portugal"],SE:["Suède","Sweden"],CH:["Suisse","Switzerland"]};
+// [title, company, city, country, sector, level, posted, url, French wanted]
+const RAW=[
+["French-Speaking Customer Service Technician", "Savior Artigos Têxteis", "Lisbonne", "PT", "cs", "jr", "2026-12-10", "https://www.linkedin.com/jobs/view/4498359392", 1],
+["French-Speaking Accounting Controller", "Savior Artigos Têxteis", "Porto", "PT", "fin", "md", "2026-12-10", "https://www.linkedin.com/jobs/view/4498352533", 1],
+["Junior Enterprise Account Executive French Speaker", "Speexx", "Télétravail", "ES", "sales", "jr", "2026-12-10", "https://jobs.workable.com/view/ezi2R9r8FNPRzAwZTGPeRY/remote-junior-enterprise-account-executive-french-speaker-(m%2Ff%2Fd)-in-spain-at-speexx", 1],
+["Appointment Setter - French Speaker", "Huzzle", "Télétravail", "ES", "sales", "nd", "2026-12-10", "https://jobs.workable.com/view/8KH8c3c1DziMjXKPXfG8u9/remote-appointment-setter---french-speaker-in-spain-at-huzzle", 1],
+["Account Executive - French Speaker", "Lighthouse", "Barcelone", "ES", "sales", "md", "2026-12-10", "https://job-boards.eu.greenhouse.io/lighthouse/jobs/5073709101", 1],
+["Purchase to Pay (French speaker) trainee", "Radisson Hotel Group", "Madrid", "ES", "fin", "jr", "2026-12-10", "https://jobs.smartrecruiters.com/RHG/744000166397333-purchase-to-pay-french-speaker-trainee", 1],
+["Service Delivery Manager (French Speaker)", "Amaris Consulting", "Genève", "CH", "tech", "md", "2026-12-10", "https://careers.amaris.com/jobs/46076", 1],
+["Business Analyst (French Speaking)", "Adentis Portugal", "Lisbonne", "PT", "tech", "md", "2026-12-10", "https://www.linkedin.com/jobs/view/4499705309", 1],
+["DevOps Automation Engineer – French Speaking", "Aubay Portugal", "Lisbonne", "PT", "tech", "md", "2026-12-10", "https://www.linkedin.com/jobs/view/4500869405", 1],
+["French-Speaking Application Support Analyst", "Aubay Portugal", "Lisbonne", "PT", "tech", "jr", "2026-12-10", "https://www.linkedin.com/jobs/view/4500845792", 1],
+["Customer Services Representative - French Speaker", "TransPerfect", "Barcelone", "ES", "cs", "jr", "2026-12-10", "https://transperfect.recruitee.com/l/en/o/customer-services-representative-french-speaker", 1],
+["French-Speaking Market Research Executive", "DOMINO HR Ireland", "Dublin", "IE", "sales", "jr", "2026-12-10", "https://www.linkedin.com/jobs/view/4500697820", 1],
+["PMO - Compliance and Risk (French Speaker)", "Taleo Consulting", "Luxembourg", "LU", "fin", "md", "2026-12-10", "https://www.linkedin.com/jobs/view/4498719678", 1],
+["Technical CRM Project Manager (French Speaking)", "Huble", "Télétravail", "DE", "tech", "md", "2026-12-10", "https://jobs.workable.com/view/wJQPF9rnfvThhcRshZWqt3/remote-technical-crm-project-manager-(french-speaking)-in-germany-at-huble", 1],
+["Senior Solutions Consultant (Pre-Sales) - French speaking", "Upvest", "Berlin", "DE", "tech", "sr", "2026-12-10", "https://jobs.ashbyhq.com/upvest/f776a222-a69a-4cf5-9679-834aadec3a31", 1],
+["Senior Brand Marketing Manager - French speaking", "AUTO1 Group", "Berlin", "DE", "sales", "sr", "2026-12-10", "https://de.indeed.com/viewjob?jk=6306b82b1383840e", 1],
+["Infirmier pour le quartier opératoire (H/F/X)", "Kliniek Sint-Jan", "Bruxelles", "BE", "health", "md", "2026-12-09", "https://to.indeed.com/aaksyxxmwg2r", 1],
+["Infirmier ou Sage-femme pour la crèche Les Coccinelles", "Cliniques universitaires Saint-Luc", "Bruxelles", "BE", "health", "md", "2026-12-09", "https://to.indeed.com/aa8cxjdp6qhf", 1],
+["Fund Accountant (Private Equity) - Investran", "Source Up", "Luxembourg", "LU", "fin", "md", "2026-12-09", "https://to.indeed.com/aacjfvybbss6", 0],
+["Architectural Technologist (French speaking)", "Brightpath Recruitment", "Dublin", "IE", "eng", "md", "2026-12-09", "https://to.indeed.com/aanpm24l8hr2", 1],
+["Account Executive - French Speaking", "Tines", "Dublin", "IE", "sales", "md", "2026-12-09", "https://to.indeed.com/aah7dlp6sl7p", 1],
+["French Speaking Customer Support Representative", "Savior Artigos Têxteis", "Athènes", "GR", "cs", "nd", "2026-12-09", "https://www.linkedin.com/jobs/view/4500208989", 1],
+["SDR - French Speaker", "Namirial", "Barcelone", "ES", "sales", "jr", "2026-12-09", "https://careers.namirial.com/job/Barcelona-SDR-French-Speaker-B-8005/1380310855/", 1],
+["Customer Success Manager (French-speaking)", "Stripe", "Dublin", "IE", "sales", "md", "2026-12-09", "https://stripe.com/jobs/search?gh_jid=8469389", 1],
+["Chargé d'affaires HVAC/SAN - Français / Allemand", "Austin Bright", "Luxembourg", "LU", "eng", "md", "2026-12-09", "https://www.linkedin.com/jobs/view/4499335021", 1],
+["Enseignant-e de français expérimenté-e (cours à distance)", "Albedis", "Lausanne", "CH", "edu", "md", "2026-12-09", "https://www.linkedin.com/jobs/view/4499324976", 1],
+["General Ledger Accountant (French Speaker)", "Danish Crown", "Cracovie", "PL", "fin", "md", "2026-12-09", "https://jobs.danishcrown.com/job/Krak%C3%B3w-General-Ledger-Accountant-(French-Speaker)-31-155/1464694833/", 1],
+["Safety Investigations Specialist II (French Speaker)", "Uber", "Cracovie", "PL", "cs", "jr", "2026-12-09", "https://iaziqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/305325", 1],
+["Risk and Compliance Specialist III (French Speaker)", "Uber", "Cracovie", "PL", "fin", "md", "2026-12-09", "https://iaziqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/305323", 1],
+["Buyer, UK, France & Ireland - French Speaking", "G Adventures", "", "EU", "sales", "md", "2026-12-09", "https://gadventures.wd3.myworkdayjobs.com/GAdventures/job/London-United-Kingdom/Buyer--UK--France---Ireland---French-Speaking_JR2073-1", 1],
+["Regulatory Compliance Specialist - French Speaker", "IQVIA", "Madrid", "ES", "health", "md", "2026-12-09", "https://es.indeed.com/viewjob?jk=e8dc93c9b2623b1e", 1],
+["Waiter (German, Arabic or French Speaker)", "Ikos Resorts", "Andalousie", "ES", "hosp", "nd", "2026-12-09", "https://www.linkedin.com/jobs/view/4500258396", 1],
+["Kids Club Assistant (German, Arabic or French Speaker)", "Ikos Resorts", "Andalousie", "ES", "hosp", "nd", "2026-12-09", "https://www.linkedin.com/jobs/view/4500247968", 1],
+["Guest Relations Agent (German, Arabic or French Speaker)", "Ikos Resorts", "Andalousie", "ES", "hosp", "jr", "2026-12-09", "https://www.linkedin.com/jobs/view/4500273026", 1],
+["Junior Officer - Governance Services (French Speaker)", "Arendt & Medernach", "Luxembourg", "LU", "fin", "jr", "2026-12-09", "https://wd3.myworkdaysite.com/recruiting/arendt/Jobopportunities/job/Luxembourg/Junior-Officer---Governance-Services--French-Speaker-_JR000750", 1],
+["Infirmier·ère à l'Hôpital militaire Reine Astrid", "Défense belge (Workingfor.be)", "Bruxelles", "BE", "health", "md", "2026-12-08", "https://to.indeed.com/aabt76kpw97c", 1],
+["DevOps Engineer", "Lynqa", "Stockholm", "SE", "tech", "md", "2026-12-08", "https://to.indeed.com/aa4tflf6j8rm", 0],
+["Senior Fund Accountant", "Vault AM", "Luxembourg", "LU", "fin", "sr", "2026-12-08", "https://to.indeed.com/aadtlyy4kybp", 0],
+["Senior systemingenjör inom kommunikationssystem", "Cleverex", "Stockholm", "SE", "eng", "sr", "2026-12-08", "https://to.indeed.com/aayms4tj44rv", 0],
+["Account Executive - French Speaking", "Sixt", "Lisbonne", "PT", "sales", "md", "2026-12-08", "https://jobs.smartrecruiters.com/SIXT/744000165968349", 1],
+["French Speaking Customer Service Agent", "Mercier Consultancy Group", "Sofia", "BG", "cs", "nd", "2026-12-08", "https://jobs.workable.com/view/t1kfBuMzVcZ7rKTHCFYr6A/remote-french-speaking-customer-service-agent---work-in-sofia%2C-bulgaria-in-portugal-at-mercier-consultancy-group", 1],
+["French Speaking Player Support Agent (Gaming)", "Mercier Consultancy Group", "Sofia", "BG", "cs", "nd", "2026-12-08", "https://jobs.workable.com/view/2oCPeUYcjxt7Bm3cpaPzb1/remote-french-speaking-player-support-agent-gaming-account---work-in-sofia%2C-bulgaria-in-portugal-at-mercier-consultancy-group", 1],
+["French-Speaking Customer Service Advisor", "Cross Border Talents", "Athènes", "GR", "cs", "nd", "2026-12-08", "https://www.careers-page.com/cross-border-talents-23/job/X973X643", 1],
+["Business Developer - French Speaker", "PIXIE", "Barcelone", "ES", "sales", "md", "2026-12-08", "https://www.linkedin.com/jobs/view/4497419418", 1],
+["CRM Account Executive (French Speaking)", "ServiceNow", "Dublin", "IE", "sales", "md", "2026-12-08", "https://ie.indeed.com/viewjob?jk=5a64a60a7b1b0e1e", 1],
+["Formateurs de français (H/F)", "Alpify Group", "Neuchâtel", "CH", "edu", "md", "2026-12-08", "https://ch.indeed.com/viewjob?jk=a6e463835f3ae754", 1],
+["Business Analyst Français - Allemand", "ANSAM Enterprise Services", "Genève", "CH", "tech", "md", "2026-12-08", "https://www.linkedin.com/jobs/view/4499816012", 1],
+["Back Office (French Speaking)", "UNOX", "Padoue", "IT", "admin", "jr", "2026-12-08", "https://www.linkedin.com/jobs/view/4497458757", 1],
+["French Speaking Fitbit Products Support Agent", "Mercier Consultancy Group", "Sofia", "BG", "cs", "nd", "2026-12-08", "https://jobs.workable.com/view/iCRS8TBbNRNwppVHbzZqhc/remote-french-speaking-fitbit-products-support-agent---work-in-sofia%2C-bulgaria-in-portugal-at-mercier-consultancy-group", 1],
+["French Speaking Digital Trust and Safety Agent", "Mercier Consultancy Group", "Sofia", "BG", "cs", "nd", "2026-12-08", "https://jobs.workable.com/view/aFjTx8aCR5MDf7g6rZq3KQ/remote-french-speaking-digital-trust-and-safety-agent---work-in-sofia%2C-bulgaria-in-portugal-at-mercier-consultancy-group", 1],
+["French Speaking Back Office Gaming Support Agent", "Mercier Consultancy Group", "Sofia", "BG", "cs", "nd", "2026-12-08", "https://jobs.workable.com/view/cGTwa9YzMGAc3J2fhzxmxG/remote-french-speaking-back-office-gaming-support-agent---work-in-sofia%2C-bulgaria-in-portugal-at-mercier-consultancy-group", 1],
+["Audit Manager (French Speaking)", "AVEGA Luxembourg", "Luxembourg", "LU", "fin", "sr", "2026-12-08", "https://avega.jobs.personio.com/job/2925406", 1],
+["French-Speaking Sales Professionals", "Cross Border Talents", "Athènes", "GR", "sales", "jr", "2026-12-08", "https://www.careers-page.com/cross-border-talents-23/job/RYW457VX", 1],
+["Especialista sénior en Marketing Digital y Analítica bilingüe francés", "Transac World", "Barcelone", "ES", "sales", "sr", "2026-12-07", "https://to.indeed.com/aaxjpk62tyww", 1],
+["Head of Development", "Wrknest", "Stockholm", "SE", "mgmt", "sr", "2026-12-07", "https://to.indeed.com/aattvsqr2qyr", 0],
+["French Speaking Technical Support", "Efficio", "Télétravail", "PT", "cs", "jr", "2026-12-07", "https://pt.indeed.com/viewjob?jk=464a83316f2cc38b", 1],
+["Chef de rang restaurant barman", "Visitaly", "Genève", "CH", "hosp", "md", "2026-12-05", "https://to.indeed.com/aasf8b42yqwq", 1],
+["Client Onboarding Specialist – Francés", "ETL Global", "Barcelone", "ES", "cs", "jr", "2026-12-04", "https://to.indeed.com/aagn6v7kxclr", 1],
+["French-speaking Clientele Counselor", "Avec", "Guimarães", "PT", "cs", "jr", "2026-12-04", "https://www.linkedin.com/jobs/view/4498542330", 1],
+["Sales Development Representative - French Speaker (temps partiel)", "Freightos", "Barcelone", "ES", "sales", "jr", "2026-12-04", "https://es.indeed.com/viewjob?jk=cf1c4cdc57c9dac6", 1],
+["Case Underwriter - French speaker", "Allianz", "Madrid", "ES", "fin", "md", "2026-12-04", "https://careers.allianz.com/global/en/job/111281/Case-Underwriter-French-speaker", 1],
+["Commercial Account Manager - French Speaking", "MongoDB", "Dublin", "IE", "sales", "md", "2026-12-04", "https://ie.indeed.com/viewjob?jk=bcea594188afc2cc", 1],
+["French-speaking Tourist Guides", "Boscolo Tours", "Padoue", "IT", "hosp", "jr", "2026-12-04", "https://www.linkedin.com/jobs/view/4497506689", 1],
+["Senior Cloud Platform Engineer (m/w/d) DevOps", "MaibornWolff", "Berlin", "DE", "tech", "sr", "2026-12-03", "https://to.indeed.com/aatzyxfwmdcm", 0],
+["Senior Transfer Agent and Fund Accountant", "BDO", "Luxembourg", "LU", "fin", "sr", "2026-12-03", "https://to.indeed.com/aamrdd7fz84q", 0],
+["Customer Support for French Speakers", "Atlean World", "Lisbonne", "PT", "cs", "nd", "2026-12-03", "https://jobs.workable.com/view/jPxrMb9bYzNd2dKxcLDtjZ/customer-support-for-french-speakers-in-lisbon-at-atlean-world", 1],
+["French Speaking Content Moderator", "Mercier Consultancy Group", "Sofia", "BG", "cs", "nd", "2026-12-03", "https://jobs.workable.com/view/tgDx5JE3ukKkiESVXVsZD7/remote-french-speaking-content-moderator---work-in-sofia%2C-bulgaria-in-portugal-at-mercier-consultancy-group", 1],
+["Success Architect - B2C Commerce, French Speaking", "Salesforce", "Dublin", "IE", "tech", "sr", "2026-12-03", "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/Ireland---Dublin/Success-Architect---B2C-Commerce--French-Speaking_JR369721", 1],
+["Sales Support - marché français", "Allianz Luxembourg", "Luxembourg", "LU", "sales", "jr", "2026-12-03", "https://www.linkedin.com/jobs/view/4497326246", 1],
+["Solutions Engineer (French Speaking)", "Darktrace", "Amsterdam", "NL", "tech", "md", "2026-12-03", "https://darktrace.wd3.myworkdayjobs.com/DarktaceExternal/job/Amsterdam-Office/Solutions-Engineer--French-Speaking-_JR102749", 1],
+["Trainee Security Operator (French speaking)", "Fortress Group", "Haarlemmermeer", "NL", "svc", "nd", "2026-12-03", "https://nl.indeed.com/viewjob?jk=3499b7b9f83fd82f", 1],
+["Infirmier·ère de Recherche Clinique", "CHU Saint-Pierre", "Bruxelles", "BE", "health", "md", "2026-12-02", "https://to.indeed.com/aa4hmlclnpkw", 1],
+["Director of Operations (M/F/X)", "Mama Shelter", "Lisbonne", "PT", "mgmt", "sr", "2026-12-02", "https://to.indeed.com/aallzbbvr67r", 0],
+["Contact Center Agent - French speaker with English", "MSX International", "Madrid", "ES", "cs", "nd", "2026-12-02", "https://jobs.smartrecruiters.com/MSXInternational/3743990017185085-contact-center-agent-french-speaker-with-english", 1],
+["Financial Controller - French speaking", "Artemis Human Capital", "Dublin", "IE", "fin", "sr", "2026-12-02", "https://www.linkedin.com/jobs/view/4496918073", 1],
+["Agent d'entretien bilingue français", "ISOGROUPE", "Luxembourg", "LU", "svc", "nd", "2026-12-02", "https://lu.indeed.com/viewjob?jk=db106b6326b30c91", 1],
+["Customer Service Account Representative (French, German or Spanish)", "Intralox", "Hollande-Septentrionale", "NL", "cs", "jr", "2026-12-02", "https://www.linkedin.com/jobs/view/4497687350", 1],
+["Barman/maid", "Geneva Marriott Hotel", "Genève", "CH", "hosp", "nd", "2026-12-01", "https://to.indeed.com/aasjqsdj78nv", 1],
+["Téléconseiller vente - marché français", "Papernest", "Barcelone", "ES", "sales", "nd", "2026-12-01", "https://to.indeed.com/aav8mhf98bgh", 1],
+["Graduate Consultant - French (XM)", "Capventis", "Dublin", "IE", "sales", "jr", "2026-12-01", "https://to.indeed.com/aa7npzbbhpfw", 1],
+["Field Service Technician (French Speaking)", "Intralox", "", "NL", "eng", "md", "2026-12-01", "https://www.linkedin.com/jobs/view/4496609926", 1],
+["Spare parts sales specialist - French speaking markets", "Faresin Industries", "Vénétie", "IT", "sales", "md", "2026-12-01", "https://www.linkedin.com/jobs/view/4496764736", 1],
+["French-speaking Customer Care Operator", "Sagres", "Naples", "IT", "cs", "nd", "2026-12-01", "https://www.linkedin.com/jobs/view/4494822635", 1],
+["Commis de salle", "Geneva Marriott Hotel", "Genève", "CH", "hosp", "nd", "2026-11-30", "https://to.indeed.com/aa8r924xs84c", 1],
+["French Speaking Customer Experts for Miele", "Mercier Consultancy Group", "Athènes", "GR", "cs", "nd", "2026-11-30", "https://jobs.workable.com/view/s8Kd7nDBHmHsZCm2hvnF61/remote-french-speaking-customer-experts-for-miele---work-in-athens%2C-greece-in-athens-at-mercier-consultancy-group", 1],
+["Luxury Reservation Consultant (French Speaker)", "Accor", "Barcelone", "ES", "hosp", "jr", "2026-11-30", "https://jobs.smartrecruiters.com/AccorCorpo/744000164330422-luxury-reservation-consultant-full-time-french-speaker-", 1],
+["Marketing Strategy Associate (French speaker)", "Fever", "Madrid", "ES", "sales", "jr", "2026-11-30", "https://es.indeed.com/viewjob?jk=d822e7c25dc4308e", 1],
+["Assistant(e) administration des ventes, bilingue français/anglais", "Alma Solar Shop", "Luxembourg", "LU", "admin", "jr", "2026-11-30", "https://lu.indeed.com/viewjob?jk=f9442744b950eefe", 1],
+["French-Speaking B2B Sales Executive - PropTech (freelance)", "RealAdvisor", "Télétravail", "EU", "sales", "md", "2026-11-30", "https://jobs.workable.com/view/1iojn4NTM3ENTTiTkXNqEN/remote-french-speaking-b2b-sales-executive---proptech-%26-real-estate-market-%7C-freelance-in-portugal-at-realadvisor-s.a.", 1],
+["(Senior) Data Engineer", "Vattenfall", "Berlin", "DE", "tech", "sr", "2026-11-27", "https://to.indeed.com/aa9dff696jtq", 0],
+["Customer Support Specialist (French Speaker)", "Webfleet", "Barcelone", "ES", "cs", "jr", "2026-11-27", "https://es.indeed.com/viewjob?jk=86e31697abcae2fd", 1],
+["Junior Sales Representative (French Speaker)", "Fever", "Madrid", "ES", "sales", "jr", "2026-11-27", "https://es.indeed.com/viewjob?jk=6095a97869bd9e67", 1],
+["Inside Sales Representative (French & Dutch Speaker)", "Webfleet", "Barcelone", "ES", "sales", "jr", "2026-11-27", "https://es.indeed.com/viewjob?jk=c43709855a3d800c", 1],
+["Data Migrations Specialist (French/Italian Speaking)", "Clio", "Dublin", "IE", "tech", "md", "2026-11-27", "https://clio.wd3.myworkdayjobs.com/ClioCareerSite/job/Dublin/Intermediate-Data-Migrations-Specialist_REQ-5691", 1],
+["Customer Success Manager (English & German/French Speaker)", "Corsearch", "Munich", "DE", "sales", "md", "2026-11-27", "https://careers.corsearch.com/jobs/8807950-customer-success-manager-english-german-french-speaker", 1],
+["French Technical Support Specialist", "Konecta", "Lisbonne", "PT", "cs", "jr", "2026-11-26", "https://to.indeed.com/aam8qnbmkrvd", 1],
+["French-Speaking Business Analyst", "PrimeIT", "Porto", "PT", "tech", "md", "2026-11-26", "https://www.linkedin.com/jobs/view/4493832325", 1],
+["French-Speaking Sales Experts for Microsoft", "TP Greece", "Athènes", "GR", "sales", "jr", "2026-11-25", "https://jobs.workable.com/view/7cADsL4dphhtsYvbqHg6uN/french-speaking-sales-experts-for-microsoft-in-athens-at-tp-greece", 1],
+["French-speaking B2B Sales Experts for Dyson", "TP Greece", "Athènes", "GR", "sales", "jr", "2026-11-25", "https://jobs.workable.com/view/a3n5tSj4kvHNyvSDJR7jvC/french-speaking-b2b-sales-experts-for-dyson-in-athens-at-tp-greece", 1],
+["Guest Experience Assistant - French or Portuguese Speaker", "Ukio", "Barcelone", "ES", "hosp", "jr", "2026-11-25", "https://jobs.workable.com/view/bKedcTbWG7cGnWEaDEDPDD/hybrid-guest-experience-assistant---french-or-portuguese-speaker-in-barcelona-at-ukio", 1],
+["Prospect Development Representative (French Speaker)", "SAS", "Madrid", "ES", "sales", "jr", "2026-11-25", "https://es.indeed.com/viewjob?jk=4eda4456ea90056f", 1],
+["Editorial Lead - French speaker", "Fever", "Madrid", "ES", "sales", "sr", "2026-11-25", "https://es.indeed.com/viewjob?jk=5eb3eb3fdc182331", 1],
+["Engineering Lead - French speaker", "Fever", "Madrid", "ES", "tech", "sr", "2026-11-25", "https://es.indeed.com/viewjob?jk=a6624e898b342dfd", 1],
+["Software Engineer / Senior Software Engineer – Portfolio Analysis", "SimCorp", "Copenhague", "DK", "tech", "sr", "2026-11-25", "https://simcorp.wd3.myworkdayjobs.com/SimCorp_Jobs/job/Copenhagen/POS18-Senior-Software-Engineer---DK_R-212839", 0],
+["Sr. Customer Success Manager (French Speaking)", "Constructor", "Télétravail", "EU", "sales", "sr", "2026-11-25", "https://jobs.ashbyhq.com/constructor/69ab5260-237f-4426-991f-be8949170f68", 1],
+["Senior Site Reliability Engineer (m/w/d)", "CloudFactory", "Berlin", "DE", "tech", "sr", "2026-11-24", "https://to.indeed.com/aaghyqz9pxg8", 0],
+["Senior Fund Accountant", "TMF Group", "Luxembourg", "LU", "fin", "sr", "2026-11-24", "https://to.indeed.com/aa4xlgpmhcjr", 0],
+["French Speaking Accountant", "Zimina Consulting", "Lisbonne", "PT", "fin", "md", "2026-11-24", "https://jobs.workable.com/view/gtZHHNCaZ41afEf5QKmtUy/remote-french-speaking-accountant-in-lisbon-at-zimina-consulting", 1],
+["Senior French Speaking Customer Operations Agent", "FNZ", "Dublin", "IE", "fin", "md", "2026-11-24", "https://www.linkedin.com/jobs/view/4411550687", 1],
+["Customer Excellence & Medical Solution (French speaking)", "Baker Finn Recruitment", "Cork", "IE", "health", "md", "2026-11-24", "https://www.linkedin.com/jobs/view/4494116972", 1],
+["Dispatcheur transport bilingue français/allemand", "Start People", "Luxembourg", "LU", "log", "jr", "2026-11-24", "https://www.linkedin.com/jobs/view/4485330737", 1],
+["QA Engineer", "BankID", "Stockholm", "SE", "tech", "md", "2026-11-23", "https://to.indeed.com/aa4qc8dyp9sb", 0],
+["Community Manager – French Speaking (CDD 12 mois)", "Reddit", "Télétravail", "IE", "sales", "md", "2026-11-23", "https://ie.indeed.com/viewjob?jk=9db76640e67cbbb8", 1],
+["Sales internship - French / Dutch speaking", "Droppery", "Amsterdam", "NL", "sales", "jr", "2026-11-23", "https://join.com/companies/droppery/17023262-sales-internship-french-dutch-speaking-i-fr-and-nl", 1],
+["Senior Recruiter - French speaker", "AMS", "Varsovie", "PL", "admin", "sr", "2026-11-23", "https://pl.indeed.com/viewjob?jk=ef09f1eafd92fa7c", 1],
+["Employé de commerce bilingue français-anglais 100 %", "jobcourier.ch", "Jura", "CH", "admin", "jr", "2026-11-21", "https://www.linkedin.com/jobs/view/4499650039", 1],
+["Software Engineering Graduate - French Speaker", "Sage", "Barcelone", "ES", "tech", "jr", "2026-11-20", "https://es.indeed.com/viewjob?jk=1ad76184b1242496", 1],
+["Territory Account Executive - French speaking", "Salesforce", "Dublin", "IE", "sales", "md", "2026-11-20", "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Ireland---Dublin/Territory-Account-Executive---French-speaking_JR351018", 1],
+["Business Development Representative (French speaking)", "Trustpilot", "Dublin", "IE", "sales", "jr", "2026-11-20", "https://ie.indeed.com/viewjob?jk=f56db74f66b9e712", 1],
+["Freelance Tour Guide – French Speakers", "Guydeez", "Cracovie", "PL", "hosp", "nd", "2026-11-20", "https://pl.indeed.com/viewjob?jk=04103eab09252750", 1],
+["Account Executive, Mid Market (French Speaking)", "Harvey", "Dublin", "IE", "sales", "md", "2026-11-19", "https://jobs.ashbyhq.com/harvey/5b1cbabb-61c5-45c0-94f9-daa677e36c73", 1],
+["Relief Executive Assistant - French Speaker", "McKinsey", "Poznań", "PL", "admin", "md", "2026-11-19", "https://www.linkedin.com/jobs/view/4476344229", 1],
+["Order Manager - French & English Speaker", "Siemens", "Amadora (Lisbonne)", "PT", "sales", "md", "2026-11-17", "https://to.indeed.com/aahrftjmr8wq", 1],
+["Education Inside Sales Representative (French Bilingual)", "MarketStar", "Dublin", "IE", "sales", "jr", "2026-11-16", "https://to.indeed.com/aa48jm22znqp", 1],
+["Customer Support Specialist (French Speaking)", "Clio", "Dublin", "IE", "cs", "jr", "2026-11-13", "https://to.indeed.com/aammg6mnzsqv", 1],
+["French Speaker | Backoffice Specialist", "Bosch", "Lisbonne", "PT", "cs", "jr", "2026-11-13", "https://to.indeed.com/aa7wydldxsgp", 1]];
+const vt=(a,b,c)=>`<rect width="640" height="480" fill="${b}"/><rect width="213.3" height="480" fill="${a}"/><rect x="426.7" width="213.3" height="480" fill="${c}"/>`;
+const ht=(a,b,c)=>`<rect width="640" height="480" fill="${b}"/><rect width="640" height="160" fill="${a}"/><rect y="320" width="640" height="160" fill="${c}"/>`;
+const nord=(bg,fg,inner)=>`<rect width="640" height="480" fill="${bg}"/><rect x="176" width="96" height="480" fill="${fg}"/><rect y="192" width="640" height="96" fill="${fg}"/>${inner||""}`;
+const star=(x,y,r)=>{let d="";for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.382:r;d+=(k?"L":"M")+(x+q*Math.cos(a)).toFixed(1)+" "+(y+q*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#ffcc00"/>`};
+const SV={DE:ht("#000","#dd0000","#ffce00"),BE:vt("#000","#fae042","#ed2939"),LU:ht("#ed2939","#fff","#00a1de"),NL:ht("#ae1c28","#fff","#21468b"),IE:vt("#169b62","#fff","#ff883e"),IT:vt("#009246","#fff","#ce2b37"),BG:ht("#fff","#00966e","#d62612"),AT:ht("#c8102e","#fff","#c8102e"),PL:`<rect width="640" height="480" fill="#fff"/><rect y="240" width="640" height="240" fill="#dc143c"/>`,
+CH:`<rect width="640" height="480" fill="#d52b1e"/><rect x="270" y="100" width="100" height="280" fill="#fff"/><rect x="180" y="190" width="280" height="100" fill="#fff"/>`,
+SE:nord("#006aa7","#fecc00"),DK:nord("#c8102e","#fff"),
+GR:`<rect width="640" height="480" fill="#0d5eaf"/>${[1,3,5,7].map(k=>`<rect y="${k*53.33}" width="640" height="53.33" fill="#fff"/>`).join("")}<rect width="266.7" height="266.7" fill="#0d5eaf"/><rect x="106.7" width="53.3" height="266.7" fill="#fff"/><rect y="106.7" width="266.7" height="53.3" fill="#fff"/>`,
+ES:`<rect width="640" height="480" fill="#aa151b"/><rect y="120" width="640" height="240" fill="#f1bf00"/>`,
+PT:`<rect width="640" height="480" fill="#da291c"/><rect width="256" height="480" fill="#046a38"/><circle cx="256" cy="240" r="80" fill="none" stroke="#ffe000" stroke-width="16"/><path d="M176 240h160M256 160v160M190 200q66 30 132 0M190 280q66-30 132 0" stroke="#ffe000" stroke-width="8" fill="none"/><path d="M216 196h80v56a40 40 0 0 1-80 0z" fill="#fff" stroke="#da291c" stroke-width="10"/><g fill="#003399">${[[256,214],[236,232],[276,232],[256,232],[256,250]].map(([x,y])=>`<rect x="${x-6}" y="${y-6}" width="12" height="12"/>`).join("")}</g>`,
+EU:`<rect width="640" height="480" fill="#039"/>${Array.from({length:12},(_,k)=>star(320+150*Math.cos(k*Math.PI/6),240+150*Math.sin(k*Math.PI/6),26)).join("")}`};
+const F=Object.fromEntries(Object.entries(SV).map(([k,v])=>[k,`url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">${v}</svg>`)}') center/cover no-repeat`]));
+
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const D=RAW.map(r=>{const[y,m,d]=r[6].split("-").map(Number);return{t:r[0],co:r[1],city:r[2],cc:r[3],sc:r[4],lv:r[5],days:Math.round((today-new Date(y,m-1,d))/864e5),url:r[7],fr:!!r[8]}}).sort((a,b)=>a.days-b.days);
+
+const T0=[["ES",70,"14%","12%",-8,0],["IE",48,"6%","38%",6,3],["CH",56,"18%","70%",10,0],["PT",40,"30%","4%",-4,4],["IT",64,"82%","10%",8,0],["NL",44,"90%","36%",-6,3],["SE",58,"78%","64%",-10,0],["LU",38,"70%","86%",4,4],["DE",46,"24%","88%",-6,2],["GR",36,"92%","82%",12,5],["BE",42,"62%","6%",-12,3],["PL",34,"40%","94%",6,5]];
+document.getElementById("tiles").innerHTML=T0.map(([c,sz,x,y,r,b])=>`<span class="tile ${b?"far":"near"}" style="--s:${sz}px;--r:${r}deg;--b:${b}px;left:${x};top:${y};background:${F[c]}"></span>`).join("");
+
+const WZ={fr:{step:(a,b)=>`Étape ${a} sur ${b}`,back:"← Retour",q:["Dans quel domaine voulez-vous travailler ?","Quel est votre niveau ?","Quelles langues parlez-vous ?","Où aimeriez-vous partir ?"],any:["Je suis ouvert à tout","Montrez-moi tous les domaines"],anyC:["Peu importe","Tous les pays"],lv:[["nd","Sans diplôme","Ou peu d'expérience"],["jr","Débutant","Jeune diplômé, 0 à 2 ans"],["md","Confirmé","3 à 7 ans d'expérience"],["sr","Expert ou manager","8 ans et plus"]],lg:[["fr","Français seulement","Pas encore à l'aise en anglais"],["en","Français et anglais","Niveau professionnel"],["plus","Français, anglais et une autre","Allemand, espagnol, néerlandais…"]],title:n=>n?`${n} offres vous correspondent.`:"Aucune offre ne correspond encore.",none:"Essayez « Je suis ouvert à tout » ou « Peu importe » pour élargir.",prof:(a,b,c,d)=>`Votre profil : ${a}, ${b}, ${c}, ${d}.`,t1:"Où vous avez le plus de chances",t2:"Les métiers qui vous recrutent",t3:"Le conseil Job out",fr0:n=>n>0?`Avec l'anglais, ${n} offres de plus s'ouvriraient à vous. C'est le levier n°1.`:"Toutes les offres adaptées à votre profil acceptent le français.",frT:"Vous avez l'anglais : la plupart des offres vous sont ouvertes. Mettez-le en avant dès le titre de votre CV.",frP:"Votre troisième langue est rare : ciblez les postes qui la demandent, la concurrence y est plus faible.",redo:"Modifier mes réponses",all:"Voir toutes les offres",match:"Correspondance"},
+en:{step:(a,b)=>`Step ${a} of ${b}`,back:"← Back",q:["Which field do you want to work in?","What is your level?","Which languages do you speak?","Where would you like to go?"],any:["I'm open to anything","Show me every field"],anyC:["Anywhere","All countries"],lv:[["nd","No degree","Or little experience"],["jr","Entry level","Graduate, 0 to 2 years"],["md","Experienced","3 to 7 years"],["sr","Expert or manager","8 years or more"]],lg:[["fr","French only","Not yet comfortable in English"],["en","French and English","Professional level"],["plus","French, English and another","German, Spanish, Dutch…"]],title:n=>n?`${n} jobs match you.`:"No job matches yet.",none:"Try “I'm open to anything” or “Anywhere” to widen it.",prof:(a,b,c,d)=>`Your profile: ${a}, ${b}, ${c}, ${d}.`,t1:"Where your chances are best",t2:"Jobs hiring people like you",t3:"Job out tip",fr0:n=>n>0?`With English, ${n} more jobs would open up to you. It's the biggest lever.`:"Every job that fits your profile accepts French.",frT:"You speak English: most jobs are open to you. Put it right in your CV headline.",frP:"Your third language is rare: target jobs that ask for it, competition is lower there.",redo:"Change my answers",all:"See all jobs",match:"Match"}};
+const ORD={nd:0,jr:1,md:2,sr:3};
+const XL=/german|allemand|deutsch|dutch|néerlandais|spanish|espagnol|italian|italien|portugu/i;
+const wz={step:0,a:{}};
+function score(x,p){if(p.lang==="fr"&&!x.fr)return 0;let s=0;
+s+=p.sec==="any"?28:x.sc===p.sec?40:4;
+const d=Math.abs(ORD[x.lv]-ORD[p.lv]);s+=d===0?30:d===1?14:0;
+s+=x.fr?20:(p.lang!=="fr"?16:0);
+if(XL.test(x.t)&&p.lang!=="plus")s-=12;
+s+=p.cc==="any"?10:x.cc===p.cc?10:x.cc==="EU"?7:-30;
+return Math.max(0,Math.min(99,s))}
+function wizard(){const w=WZ[L],n=4,k=wz.step;let o="";
+if(k===0)o=[["any",w.any[0],w.any[1]],...Object.entries(SC).map(([c,v])=>[c,v[i()],""])].map(b=>opt("sec",b)).join("");
+if(k===1)o=w.lv.map(b=>opt("lv",b)).join("");
+if(k===2)o=w.lg.map(b=>opt("lang",b)).join("");
+if(k===3){const used=[...new Set(D.map(x=>x.cc))].filter(c=>c!=="EU").sort((a,b)=>C[a][i()].localeCompare(C[b][i()],L));o=[["any",w.anyC[0],w.anyC[1]],...used.map(c=>[c,C[c][i()],T[L].n(D.filter(x=>x.cc===c).length)])].map(b=>opt("cc",b)).join("")}
+$("wiz").innerHTML=`<div class="wstep"><button type="button" class="back" id="wb"${k?"":" hidden"}>${w.back}</button><span>${w.step(k+1,n)}</span><span class="dots">${[0,1,2,3].map(j=>`<i class="${j<=k?"on":""}"></i>`).join("")}</span></div><h2>${w.q[k]}</h2><div class="opts">${o}</div>`}
+function opt(key,[v,l,sub]){return `<button type="button" class="opt${v==="any"?" any":""}" data-k="${key}" data-v="${v}">${esc(l)}${sub?`<small>${esc(sub)}</small>`:""}</button>`}
+function result(){const w=WZ[L],p=st.m,r=filtered(),el=$("res");if(!p){el.hidden=true;return}
+el.hidden=false;
+const lbl=(arr,v)=>(arr.find(b=>b[0]===v)||[])[1]||"";
+const secL=p.sec==="any"?w.any[0].toLowerCase():SC[p.sec][i()].toLowerCase();
+const ccL=p.cc==="any"?w.anyC[1].toLowerCase():C[p.cc][i()];
+const top=(f,lab)=>{const m={};r.forEach(x=>m[f(x)]=(m[f(x)]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,c])=>`${lab(k)} (${c})`).join(", ")||"–"};
+let tip;if(p.lang==="fr"){const more=D.filter(x=>score(x,{...p,lang:"en"})>=50).length-r.length;tip=w.fr0(Math.max(0,more))}else tip=p.lang==="plus"?w.frP:w.frT;
+el.innerHTML=`<h2>${w.title(r.length)}</h2><p class="prof">${esc(w.prof(secL,lbl(w.lv,p.lv).toLowerCase(),lbl(w.lg,p.lang).toLowerCase(),ccL))}${r.length?"":" "+w.none}</p>${r.length?`<ul class="tips"><li><b>${w.t1}</b>${esc(top(x=>x.cc,c=>C[c][i()]))}</li><li><b>${w.t2}</b>${esc(top(x=>x.sc,c=>SC[c][i()]))}</li><li><b>${w.t3}</b>${esc(tip)}</li></ul>`:""}<div class="ract"><button type="button" class="pill" id="redo">${w.redo}</button><button type="button" class="pill ghost" id="all">${w.all}</button></div>`}
+const PAGE=15;
+let L="fr";try{L=localStorage.getItem("jo-lang")||"fr"}catch(e){}
+const st={q:"",lv:"",c:"",s:"",f:false,n:PAGE,m:null};
+const $=id=>document.getElementById(id);
+const i=()=>L==="fr"?0:1;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function filtered(){const q=norm(st.q.trim());let r=D.filter(x=>(!q||norm([x.t,x.co,x.city,C[x.cc][0],C[x.cc][1]].join(" ")).includes(q))&&(!st.lv||x.lv===st.lv)&&(!st.c||x.cc===st.c)&&(!st.s||x.sc===st.s)&&(!st.f||x.fr));if(st.m){r=r.map(x=>({...x,sc2:score(x,st.m)})).filter(x=>x.sc2>=50).sort((a,b)=>b.sc2-a.sc2||a.days-b.days)}return r}
+function render(){result();const t=T[L],r=filtered();$("cnt").textContent=t.n(r.length);
+$("list").innerHTML=r.length?r.slice(0,st.n).map(x=>`<li class="job"><a href="${x.url}" target="_blank" rel="noopener"><i class="flag" style="background:${F[x.cc]||F.EU}"></i><h2>${esc(x.t)}</h2><span class="m"><span>${esc(x.co)}</span><span>${x.city?esc(x.city)+", ":""}${esc(C[x.cc][i()])}</span><span>${t.ago(x.days)}</span>${x.fr?`<span class="fr">${t.frTag}</span>`:""}</span><span class="r">${x.sc2?`<span class="score" title="${WZ[L].match}">${x.sc2} %</span>`:""}<span class="lvl ${x.lv}">${esc(LV[x.lv][i()])}</span><span class="arrow" aria-hidden="true">↗</span></span></a></li>`).join(""):`<li class="empty">${t.empty}</li>`;
+$("more").hidden=r.length<=st.n}
+function controls(){const t=T[L];
+$("chips").innerHTML=[["",t.allL],...Object.entries(LV).map(([k,v])=>[k,v[i()]])].map(([k,l])=>`<button type="button" class="chip" data-lv="${k}" aria-pressed="${st.lv===k}">${esc(l)}</button>`).join("");
+const opt=(el,list,cur)=>el.innerHTML=list.map(([v,l])=>`<option value="${v}"${v===cur?" selected":""}>${esc(l)}</option>`).join("");
+const used=new Set(D.map(x=>x.cc));
+opt($("fc"),[["",t.allC],...Object.keys(C).filter(k=>used.has(k)).sort((a,b)=>C[a][i()].localeCompare(C[b][i()],L)).map(k=>[k,C[k][i()]])],st.c);
+opt($("fs"),[["",t.allS],...Object.entries(SC).map(([k,v])=>[k,v[i()]])],st.s)}
+function lang(l){L=l;$("trust").textContent=T[l].trust(D.length,new Set(D.map(x=>x.cc).filter(c=>c!=="EU")).size);try{localStorage.setItem("jo-lang",l)}catch(e){}document.documentElement.lang=l;$("lfr").setAttribute("aria-pressed",l==="fr");$("len").setAttribute("aria-pressed",l==="en");
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[l][e.dataset.i]);document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=T[l][e.dataset.ip]);controls();wizard();render()}
+const reset=()=>{st.n=PAGE;render()};
+$("lfr").onclick=()=>lang("fr");$("len").onclick=()=>lang("en");
+$("sf").addEventListener("submit",e=>{e.preventDefault();st.q=$("q").value;reset()});
+$("q").addEventListener("input",e=>{st.q=e.target.value;reset()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(!b)return;st.lv=b.dataset.lv;controls();reset()});
+$("fc").addEventListener("change",e=>{st.c=e.target.value;reset()});
+$("fs").addEventListener("change",e=>{st.s=e.target.value;reset()});
+$("ff").addEventListener("change",e=>{st.f=e.target.checked;reset()});
+$("more").onclick=()=>{st.n+=PAGE;render()};
+
+$("wiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="wb"){wz.step=Math.max(0,wz.step-1);wizard();return}
+wz.a[b.dataset.k]=b.dataset.v;if(wz.step<3){wz.step++;wizard();return}
+st.m={...wz.a};Object.assign(st,{q:"",lv:"",c:"",s:"",f:false});sync2();wz.step=0;wizard();reset();$("res").scrollIntoView({behavior:"smooth",block:"start"})});
+$("res").addEventListener("click",e=>{if(e.target.id==="redo"){wz.step=0;wizard();$("wiz").scrollIntoView({behavior:"smooth",block:"center"})}if(e.target.id==="all"){st.m=null;reset()}});
+const sync2=()=>{$("q").value="";$("ff").checked=false;controls()};
+lang(L);
+}
+</script>
+</body>
+</html>
