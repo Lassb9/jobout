@@ -118,6 +118,40 @@ footer p{margin:0 0 6px;max-width:52em}
 @media(max-width:430px){.opts{column-gap:16px}.search button{padding:0 14px}}
 @media(prefers-reduced-motion:no-preference){.fwd{animation:fwd .24s cubic-bezier(.2,.8,.3,1)}.bwd{animation:bwd .24s cubic-bezier(.2,.8,.3,1)}@keyframes fwd{from{translate:28px 0;opacity:0}}@keyframes bwd{from{translate:-28px 0;opacity:0}}
 .tabs .ink.r{transition:right .16s ease-out,left .34s cubic-bezier(.3,.9,.3,1)}.tabs .ink.l{transition:left .16s ease-out,right .34s cubic-bezier(.3,.9,.3,1)}}
+.nr{display:flex;align-items:center;gap:28px}
+.cvl{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;white-space:nowrap}
+.cvl:hover{text-decoration:underline;text-underline-offset:4px}
+.cv{margin-top:96px;padding:clamp(56px,7vw,88px) 0;background:var(--sky2)}
+.cv h2{font-size:clamp(30px,4vw,46px);line-height:1.06;margin:0}
+.cvtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cvtop p{margin:18px 0 0;max-width:34em}
+.cvtop ul{margin:18px 0 0;display:grid;gap:10px;max-width:34em}
+.demo{margin:0}
+.demo>div{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid light-dark(#8b95a1,#4c5866);font-size:15px;line-height:1.4}
+.sheet,.read{padding:20px}
+.read{border-left:1px dashed light-dark(#8b95a1,#4c5866)}
+.sheet b{display:block;font-weight:800;font-size:21px;line-height:1.15}
+.demo h3{font-size:15px;margin:14px 0 2px}.read h3{margin:0 0 8px}
+.sheet p{margin:0;color:var(--mut)}
+.read dl{margin:0}.read dl div{padding:6px 0;border-top:1px solid var(--line)}
+.read dt{color:var(--mut)}.read dd{margin:0;font-weight:600}
+.demo figcaption{font-size:15px;margin-top:8px}
+.cvpre{margin:clamp(40px,6vw,64px) 0 18px;max-width:44em}
+.plans{border-top:2px solid var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 190px;gap:8px 32px;align-items:center;padding:22px 0;border-bottom:1px solid light-dark(#a9bccb,#3a4a5e)}
+.plan h3{margin:0;font-size:20px;font-weight:800;line-height:1.25}
+.plan p{margin:0}
+.price{font-weight:600}
+.best{color:var(--ok);font-weight:600}
+.buy{display:grid;place-items:center;min-height:48px;border-radius:6px;padding:0 18px;font:inherit;font-weight:600;text-decoration:none;text-align:center;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;width:100%}
+.buy:hover{background:var(--card)}
+.top .buy{background:var(--ink);color:var(--bg)}
+.top .buy:hover{background:light-dark(#343c48,#c9d1db)}
+.cvmsg{margin:14px 0 0;font-weight:600}.cvmsg:empty{display:none}
+.cvnote{font-size:16px;margin:22px 0 0;max-width:62em}
+.cv+footer{margin-top:0;border-top:0}
+@media(max-width:860px){.cvtop,.plan{grid-template-columns:minmax(0,1fr)}.plan .buy{margin-top:8px}}
+@media(max-width:430px){.nr{gap:16px}.cvl{font-size:16px}.logo{gap:7px;font-size:20px}.logo svg{width:28px;height:28px}.sheet,.read{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -128,7 +162,7 @@ footer p{margin:0 0 6px;max-width:52em}
 <svg class="cloud" style="width:240px;right:-70px;bottom:6px" viewBox="0 -14 200 74" aria-hidden="true"><path d="M24 60a20 20 0 0 1-2-40 30 30 0 0 1 54-8 24 24 0 0 1 40 6 18 18 0 0 1 30 6 18 18 0 0 1 24 8 14 14 0 0 1 6 28z"/></svg>
 <nav><div class="col">
   <a class="logo" href="#" aria-label="Job out"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8e6"/><stop offset="1" stop-color="#e6f1fa"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#lg1)"/><ellipse cx="22" cy="46" rx="16" ry="7" fill="#fff" opacity=".95"/><ellipse cx="34" cy="43" rx="10" ry="7" fill="#fff" opacity=".95"/><path d="M12 40c8-2 14-7 19-13" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 5"/><path d="M50 12 23 24l9 4 3 10z" fill="#111"/><path d="M50 12 32 28l3 10z" fill="#3b4250"/><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#lg2)"/><rect x="2.5" y="2.5" width="59" height="59" rx="16.5" fill="none" stroke="#fff" stroke-opacity=".8"/></svg><span>Job out</span></a>
-  <div class="lang tabs" id="lang" role="group" aria-label="Langue / Language"><button id="lfr" aria-pressed="true">FR</button><button id="len" aria-pressed="false">EN</button><i class="ink"></i></div>
+  <div class="nr"><a class="cvl" href="#cv" data-i="cvNav">Refaire mon CV</a><div class="lang tabs" id="lang" role="group" aria-label="Langue / Language"><button id="lfr" aria-pressed="true">FR</button><button id="len" aria-pressed="false">EN</button><i class="ink"></i></div></div>
 </div></nav>
 <div class="line" id="line" role="group" aria-label="Pays"></div>
 <header class="col">
@@ -161,6 +195,8 @@ footer p{margin:0 0 6px;max-width:52em}
   <button class="more" id="more" hidden data-i="more">Voir plus d'offres</button>
 </main>
 
+<section class="cv" id="cv"><div class="col" id="cvb"></div></section>
+
 <footer><div class="col">
   <p data-i="f1">Offres relevées le 26 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.</p>
   <p data-i="f2">Niveau et secteur sont estimés par Job out à partir de l'intitulé.</p>
@@ -168,8 +204,8 @@ footer p{margin:0 0 6px;max-width:52em}
 
 <script>
 {
-const T={fr:{title:"Quels emplois en Europe sont faits pour vous ?",lead:"Répondez à 4 questions sur votre métier, votre niveau et vos langues : nous trions les offres hors de France selon votre profil.",ask:"Quel poste cherchez-vous ?",facts:(n,c)=>`${n} offres dans ${c} pays, mises à jour chaque semaine. La recherche est gratuite et sans inscription.`,flag:(c,n)=>`${c}, ${n} offre${n>1?"s":""}`,ph:"Métier, entreprise, ville",go:"Rechercher",frOnly:"Francophones recherchés",more:"Voir plus d'offres",f1:"Offres relevées le 26 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.",f2:"Niveau et secteur sont estimés par Job out à partir de l'intitulé.",allL:"Tous niveaux",allC:"Tous les pays",allS:"Tous les secteurs",n:k=>k+(k>1?" offres":" offre"),ago:d=>d<=0?"Aujourd'hui":d===1?"Hier":"Il y a "+d+" jours",frTag:"francophones recherchés",empty:"Aucune offre ne correspond. Essayez un autre mot-clé ou un autre filtre."},
-en:{title:"Which jobs in Europe are right for you?",lead:"Answer 4 questions about your field, level and languages, and we sort the jobs outside France by how well they fit you.",ask:"What job are you looking for?",facts:(n,c)=>`${n} jobs in ${c} countries, updated every week. Searching is free and needs no account.`,flag:(c,n)=>`${c}, ${n} job${n>1?"s":""}`,ph:"Job, company, city",go:"Search",frOnly:"French speakers wanted",more:"Show more jobs",f1:"Jobs collected on 26 December 2026 from Indeed, LinkedIn, Workable and employers' career sites. Each link opens the original listing, where you apply directly.",f2:"Level and sector are estimated by Job out from the job title.",allL:"All levels",allC:"All countries",allS:"All sectors",n:k=>k+(k>1?" jobs":" job"),ago:d=>d<=0?"Today":d===1?"Yesterday":d+" days ago",frTag:"French speakers wanted",empty:"No jobs match. Try another keyword or filter."}};
+const T={fr:{title:"Quels emplois en Europe sont faits pour vous ?",lead:"Répondez à 4 questions sur votre métier, votre niveau et vos langues : nous trions les offres hors de France selon votre profil.",ask:"Quel poste cherchez-vous ?",cvNav:"Refaire mon CV",facts:(n,c)=>`${n} offres dans ${c} pays, mises à jour chaque semaine. La recherche est gratuite et sans inscription.`,flag:(c,n)=>`${c}, ${n} offre${n>1?"s":""}`,ph:"Métier, entreprise, ville",go:"Rechercher",frOnly:"Francophones recherchés",more:"Voir plus d'offres",f1:"Offres relevées le 26 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.",f2:"Niveau et secteur sont estimés par Job out à partir de l'intitulé.",allL:"Tous niveaux",allC:"Tous les pays",allS:"Tous les secteurs",n:k=>k+(k>1?" offres":" offre"),ago:d=>d<=0?"Aujourd'hui":d===1?"Hier":"Il y a "+d+" jours",frTag:"francophones recherchés",empty:"Aucune offre ne correspond. Essayez un autre mot-clé ou un autre filtre."},
+en:{title:"Which jobs in Europe are right for you?",lead:"Answer 4 questions about your field, level and languages, and we sort the jobs outside France by how well they fit you.",ask:"What job are you looking for?",cvNav:"Redo my CV",facts:(n,c)=>`${n} jobs in ${c} countries, updated every week. Searching is free and needs no account.`,flag:(c,n)=>`${c}, ${n} job${n>1?"s":""}`,ph:"Job, company, city",go:"Search",frOnly:"French speakers wanted",more:"Show more jobs",f1:"Jobs collected on 26 December 2026 from Indeed, LinkedIn, Workable and employers' career sites. Each link opens the original listing, where you apply directly.",f2:"Level and sector are estimated by Job out from the job title.",allL:"All levels",allC:"All countries",allS:"All sectors",n:k=>k+(k>1?" jobs":" job"),ago:d=>d<=0?"Today":d===1?"Yesterday":d+" days ago",frTag:"French speakers wanted",empty:"No jobs match. Try another keyword or filter."}};
 const LV={nd:["Sans diplôme","No degree needed"],jr:["Débutant","Entry level"],md:["Confirmé","Experienced"],sr:["Expert","Senior / expert"]};
 const SC={hosp:["Hôtellerie-restauration","Hospitality"],log:["Logistique","Logistics"],cs:["Service client","Customer service"],sales:["Vente et marketing","Sales & marketing"],health:["Santé","Healthcare"],fin:["Finance","Finance"],tech:["Tech et IT","Tech & IT"],eng:["Ingénierie","Engineering"],mgmt:["Direction","Management"],edu:["Enseignement","Education"],admin:["Administration et RH","Admin & HR"],svc:["Services et sécurité","Services & security"]};
 const C={EU:["Télétravail (Europe)","Remote (Europe)"],BG:["Bulgarie","Bulgaria"],GR:["Grèce","Greece"],IT:["Italie","Italy"],PL:["Pologne","Poland"],DK:["Danemark","Denmark"],BE:["Belgique","Belgium"],DE:["Allemagne","Germany"],ES:["Espagne","Spain"],IE:["Irlande","Ireland"],LU:["Luxembourg","Luxembourg"],NL:["Pays-Bas","Netherlands"],PT:["Portugal","Portugal"],SE:["Suède","Sweden"],CH:["Suisse","Switzerland"]};
@@ -440,7 +476,34 @@ const secL=p.sec==="any"?w.any[0].toLowerCase():SC[p.sec][i()];
 const ccL=p.cc==="any"?w.anyC[1].toLowerCase():C[p.cc][i()];
 const top=(f,lab)=>{const m={};r.forEach(x=>m[f(x)]=(m[f(x)]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,c])=>`${lab(k)} (${c})`).join(", ")||"–"};
 let tip;if(p.lang==="fr"){const more=D.filter(x=>score(x,{...p,lang:"en"})>=50).length-r.length;tip=w.fr0(Math.max(0,more))}else tip=p.lang==="plus"?w.frP:w.frT;
-el.innerHTML=`<h2>${w.title(r.length)}</h2><p class="prof">${esc(w.prof(secL,lbl(w.lv,p.lv).toLowerCase(),lbl(w.lg,p.lang).toLowerCase(),ccL))}${r.length?"":" "+w.none}</p>${r.length?`<dl class="tips"><div><dt>${w.t1}</dt><dd>${esc(top(x=>x.cc,c=>C[c][i()]))}</dd></div><div><dt>${w.t2}</dt><dd>${esc(top(x=>x.sc,c=>SC[c][i()]))}</dd></div><div><dt>${w.t3}</dt><dd>${esc(tip)}</dd></div></dl>`:""}<div class="ract"><button type="button" class="pill" id="redo">${w.redo}</button><button type="button" class="pill ghost" id="all">${w.all}</button></div>`}
+el.innerHTML=`<h2>${w.title(r.length)}</h2><p class="prof">${esc(w.prof(secL,lbl(w.lv,p.lv).toLowerCase(),lbl(w.lg,p.lang).toLowerCase(),ccL))}${r.length?"":" "+w.none}</p>${r.length?`<dl class="tips"><div><dt>${w.t1}</dt><dd>${esc(top(x=>x.cc,c=>C[c][i()]))}</dd></div><div><dt>${w.t2}</dt><dd>${esc(top(x=>x.sc,c=>SC[c][i()]))}</dd></div><div><dt>${w.t3}</dt><dd>${esc(tip)}</dd></div></dl>`:""}<div class="ract"><button type="button" class="pill" id="redo">${w.redo}</button><button type="button" class="pill ghost" id="all">${w.all}</button><button type="button" class="pill ghost" id="tocv">${T[L].cvNav}</button></div>`}
+// Refonte de CV. Coller ici les liens de paiement : un lien vide affiche « Ouverture prochaine ».
+const PAY={cv:"",pack:"",sub:""};
+// Formulaire "Prévenez-moi" : coller son adresse ici. L'offre choisie est ajoutée dans ?offre=
+const WAIT="";
+const CV={fr:{h:"Un CV que les logiciels de recrutement savent lire",p:"Beaucoup d'employeurs trient les candidatures avec un logiciel, l'ATS. Notre outil réécrit votre CV avec l'IA pour qu'il soit lu correctement, puis vous le déposez vous-même sur le site de l'annonce.",
+steps:["Vous déposez votre CV actuel et collez l'offre visée.","L'IA le réécrit avec les mots-clés de l'offre, dans un format lisible.","Vous relisez, puis téléchargez les fichiers Word et PDF."],
+sheet:["Camille Martin","Conseillère service client","Expérience","Conseillère clientèle, Lyon, 2023 à 2026","Langues","Français natif, anglais C1","Compétences","Zendesk, Excel, gestion des litiges"],
+read:"Ce que lit l'ATS",f:[["Nom","Camille Martin"],["Poste","Conseillère service client"],["Expérience","3 ans"],["Langues","Français, anglais C1"],["Compétences","3 trouvées"]],cap:"CV d'exemple, au nom d'une personne fictive.",
+best:"Le plus complet",soon:"Prévenez-moi",pre:"Service en préparation : aucun paiement pour l'instant. Choisissez une offre pour être prévenu de l'ouverture.",closed:"Le formulaire d'inscription n'est pas encore ouvert.",buy:"Choisir",
+plans:[["cv","CV Europe","4,90 €","Paiement unique",["1 CV réécrit, en français ou en anglais","Mise en page lisible par les ATS","Mots-clés adaptés à une offre","Fichiers Word et PDF"]],
+["pack","Pack bilingue","9,90 €","Paiement unique",["2 CV, en français et en anglais","Mise en page lisible par les ATS","Mots-clés adaptés à une offre","1 lettre de motivation","Fichiers Word et PDF"]],
+["sub","Suivi candidatures","9,90 €","par mois, sans engagement",["Votre CV adapté à 10 offres par mois","Mots-clés de chaque annonce","Fichiers Word et PDF à chaque fois","Résiliable en ligne à tout moment"]]],
+opt:["Relecture humaine, 29 €","En option : une personne relit votre CV et vous propose ses corrections."],
+note:"L'IA reformule, elle ne doit rien inventer : relisez toujours votre CV avant de l'envoyer. Chaque recruteur règle son ATS à sa façon : un CV lisible évite d'être mal lu, il ne garantit pas un entretien."},
+en:{h:"A CV that recruitment software can read",p:"Many employers sort applications with software called an ATS. Our tool rewrites your CV with AI so it is read correctly, then you upload it yourself on the job listing's site.",
+steps:["You upload your current CV and paste the job you want.","AI rewrites it with the job's keywords, in a readable format.","You check it, then download the Word and PDF files."],
+sheet:["Camille Martin","Customer service advisor","Experience","Customer advisor, Lyon, 2023 to 2026","Languages","Native French, English C1","Skills","Zendesk, Excel, dispute handling"],
+read:"What the ATS reads",f:[["Name","Camille Martin"],["Job title","Customer service advisor"],["Experience","3 years"],["Languages","French, English C1"],["Skills","3 found"]],cap:"Sample CV, in the name of a fictional person.",
+best:"Most complete",soon:"Notify me",pre:"Service in preparation: no payment yet. Pick an offer to hear when it opens.",closed:"The sign-up form is not open yet.",buy:"Choose",
+plans:[["cv","Europe CV","€4.90","One-time payment",["1 CV rewritten, in French or English","Layout an ATS can read","Keywords matched to one job","Word and PDF files"]],
+["pack","Bilingual pack","€9.90","One-time payment",["2 CVs, in French and English","Layout an ATS can read","Keywords matched to one job","1 cover letter","Word and PDF files"]],
+["sub","Application support","€9.90","per month, no commitment",["Your CV adapted to 10 jobs a month","Keywords from each listing","Word and PDF files every time","Cancel online at any time"]]],
+opt:["Human review, €29","Optional: a person reads your CV and suggests corrections."],
+note:"AI rewords, it must not invent anything: always check your CV before sending it. Each recruiter sets up their ATS differently: a readable CV avoids being misread, it does not guarantee an interview."}};
+function cvs(){const c=CV[L],s=c.sheet;$("cvb").innerHTML=`<div class="cvtop"><div><h2>${c.h}</h2><p>${c.p}</p><ul>${c.steps.map(x=>`<li>${x}</li>`).join("")}</ul></div><figure class="demo"><div><div class="sheet"><b>${s[0]}</b><p>${s[1]}</p>${[2,4,6].map(k=>`<h3>${s[k]}</h3><p>${s[k+1]}</p>`).join("")}</div><div class="read"><h3>${c.read}</h3><dl>${c.f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></div><figcaption>${c.cap}</figcaption></figure></div>
+<p class="cvpre">${c.plans.some(([k])=>!PAY[k])?c.pre:""}</p><div class="plans">${c.plans.map(([k,n,pr,per,li])=>`<article class="plan${k==="pack"?" top":""}"><div><h3>${n}</h3><p><span class="price">${pr}</span>, ${per[0].toLowerCase()+per.slice(1)}</p>${k==="pack"?`<p class="best">${c.best}</p>`:""}</div><p>${li.map((x,q)=>q&&!/^(CV|ATS)/.test(x)?x[0].toLowerCase()+x.slice(1):x).join(", ")}.</p>${PAY[k]?`<a class="buy" href="${PAY[k]}" aria-label="${c.buy} ${n}">${c.buy}</a>`:WAIT?`<a class="buy" href="${WAIT}?offre=${k}" target="_blank" rel="noopener" aria-label="${c.soon}, ${n}">${c.soon}</a>`:`<button type="button" class="buy" data-w aria-label="${c.soon}, ${n}">${c.soon}</button>`}</article>`).join("")}<article class="plan"><h3>${c.opt[0]}</h3><p>${c.opt[1]}</p></article></div><p class="cvmsg" role="status"></p><p class="cvnote">${c.note}</p>`;
+document.querySelectorAll("#cvb [data-w]").forEach(b=>b.onclick=()=>{document.querySelector(".cvmsg").textContent=c.closed})}
 const PAGE=15;
 let booted=false,L="fr";try{L=localStorage.getItem("jo-lang")||"fr"}catch(e){}
 const st={q:"",lv:"",c:"",s:"",f:false,n:PAGE,m:null};
@@ -461,7 +524,7 @@ const used=new Set(D.map(x=>x.cc));
 opt($("fc"),[["",t.allC],...Object.keys(C).filter(k=>used.has(k)).sort((a,b)=>C[a][i()].localeCompare(C[b][i()],L)).map(k=>[k,C[k][i()]])],st.c);
 opt($("fs"),[["",t.allS],...Object.entries(SC).map(([k,v])=>[k,v[i()]])],st.s)}
 function lang(l){L=l;$("facts").textContent=T[l].facts(D.length,new Set(D.map(x=>x.cc).filter(c=>c!=="EU")).size);try{localStorage.setItem("jo-lang",l)}catch(e){}document.documentElement.lang=l;$("lfr").setAttribute("aria-pressed",l==="fr");$("len").setAttribute("aria-pressed",l==="en");ink("lang",!booted);booted=true;garland();
-document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[l][e.dataset.i]);document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=T[l][e.dataset.ip]);controls();wizard();render()}
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[l][e.dataset.i]);document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=T[l][e.dataset.ip]);controls();wizard();cvs();render()}
 const reset=()=>{st.n=PAGE;render()};
 $("lfr").onclick=()=>lang("fr");$("len").onclick=()=>lang("en");
 $("sf").addEventListener("submit",e=>{e.preventDefault();st.q=$("q").value;reset()});
@@ -476,7 +539,7 @@ const wfocus=()=>$("wiz").querySelector("h2").focus({preventScroll:true});
 $("wiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="wb"){wz.step=Math.max(0,wz.step-1);wizard();wfocus();return}
 wz.a[b.dataset.k]=b.dataset.v;if(wz.step<3){wz.step++;wizard();wfocus();return}
 st.m={...wz.a};Object.assign(st,{q:"",lv:"",c:"",s:"",f:false});sync2();wz.step=0;wizard();reset();$("res").scrollIntoView({behavior:"smooth",block:"start"})});
-$("res").addEventListener("click",e=>{if(e.target.id==="redo"){wz.step=0;wizard();$("wiz").scrollIntoView({behavior:"smooth",block:"center"})}if(e.target.id==="all"){st.m=null;reset()}});
+$("res").addEventListener("click",e=>{if(e.target.id==="redo"){wz.step=0;wizard();$("wiz").scrollIntoView({behavior:"smooth",block:"center"})}if(e.target.id==="tocv")$("cv").scrollIntoView({behavior:"smooth"});if(e.target.id==="all"){st.m=null;reset()}});
 const sync2=()=>{$("q").value="";$("ff").checked=false;controls()};
 $("line").addEventListener("click",e=>{const b=e.target.closest(".fl");if(!b)return;st.m=null;st.c=b.dataset.c;controls();reset();document.querySelector(".tools").scrollIntoView({behavior:calm.matches?"auto":"smooth"})});
 document.querySelector(".hero").addEventListener("pointermove",e=>{if(calm.matches||e.pointerType!=="mouse")return;const dx=Math.max(-40,Math.min(40,e.clientX-px));px=e.clientX;for(const f of flags){const q=f.e.getBoundingClientRect(),d=Math.hypot(e.clientX-q.left-q.width/2,e.clientY-q.top-20);if(d<170)f.v-=dx*.07*(1-d/170)}if(!raf)raf=requestAnimationFrame(sway)});
