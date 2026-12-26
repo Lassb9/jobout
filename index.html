@@ -140,6 +140,7 @@ footer p{margin:0 0 6px}
 .buy{margin-top:auto;display:grid;place-items:center;min-height:48px;border-radius:99px;padding:0 20px;font-weight:600;text-decoration:none;text-align:center;border:1px solid var(--line)}
 .top .buy{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .buy.off{background:var(--tint);color:var(--mut);border-color:var(--line)}
+.cvopt{margin:14px 0 0;padding:16px 24px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.cvopt b{margin-right:6px;font-weight:600}
 .cvnote{color:var(--mut);font-size:14px;margin:18px 0 0;max-width:62em}
 .cv+footer{margin-top:0}
 @media(max-width:820px){.cvtop,.plans{grid-template-columns:minmax(0,1fr)}}
@@ -461,26 +462,28 @@ let tip;if(p.lang==="fr"){const more=D.filter(x=>score(x,{...p,lang:"en"})>=50).
 el.innerHTML=`<h2>${w.title(r.length)}</h2><p class="prof">${esc(w.prof(secL,lbl(w.lv,p.lv).toLowerCase(),lbl(w.lg,p.lang).toLowerCase(),ccL))}${r.length?"":" "+w.none}</p>${r.length?`<ul class="tips"><li><b>${w.t1}</b>${esc(top(x=>x.cc,c=>C[c][i()]))}</li><li><b>${w.t2}</b>${esc(top(x=>x.sc,c=>SC[c][i()]))}</li><li><b>${w.t3}</b>${esc(tip)}</li></ul>`:""}<div class="ract"><button type="button" class="pill" id="redo">${w.redo}</button><button type="button" class="pill ghost" id="all">${w.all}</button><button type="button" class="pill ghost" id="tocv">${T[L].cvNav}</button></div>`}
 // Refonte de CV. Coller ici les liens de paiement : un lien vide affiche « Ouverture prochaine ».
 const PAY={cv:"",pack:"",sub:""};
-const CV={fr:{h:"Un CV que les logiciels de recrutement savent lire.",p:"Beaucoup d'employeurs trient les candidatures avec un logiciel, l'ATS. Nous refaisons votre CV pour qu'il soit lu correctement, puis vous le déposez vous-même sur le site de l'annonce.",
-steps:["Vous envoyez votre CV actuel et l'offre visée.","Nous le réécrivons et contrôlons sa lecture par un ATS.","Vous recevez les fichiers Word et PDF, prêts à déposer."],
+const CV={fr:{h:"Un CV que les logiciels de recrutement savent lire.",p:"Beaucoup d'employeurs trient les candidatures avec un logiciel, l'ATS. Notre outil réécrit votre CV avec l'IA pour qu'il soit lu correctement, puis vous le déposez vous-même sur le site de l'annonce.",
+steps:["Vous déposez votre CV actuel et collez l'offre visée.","L'IA le réécrit avec les mots-clés de l'offre, dans un format lisible.","Vous relisez, puis téléchargez les fichiers Word et PDF."],
 sheet:["Camille Martin","Conseillère service client","Expérience","Conseillère clientèle, Lyon, 2023 à 2026","Langues","Français natif, anglais C1","Compétences","Zendesk, Excel, gestion des litiges"],
 read:"Ce que lit l'ATS",f:[["Nom","Camille Martin"],["Poste","Conseillère service client"],["Expérience","3 ans"],["Langues","Français, anglais C1"],["Compétences","3 trouvées"]],cap:"Exemple fictif",
 best:"Le plus complet",soon:"Ouverture prochaine",buy:"Choisir",
-plans:[["cv","CV Europe","39 €","Paiement unique",["1 CV refait, en français ou en anglais","Mise en page lisible par les ATS","Mots-clés adaptés à une offre","Fichiers Word et PDF","1 retouche, livré sous 3 jours ouvrés"]],
-["pack","Pack bilingue","69 €","Paiement unique",["2 CV, en français et en anglais","Mise en page lisible par les ATS","Mots-clés adaptés à une offre","1 lettre de motivation à personnaliser","2 retouches, livré sous 3 jours ouvrés"]],
-["sub","Suivi candidatures","29 €","par mois, sans engagement",["Après un CV Europe ou un Pack bilingue","Votre CV adapté à 4 offres par mois","Mots-clés de chaque annonce","Fichiers Word et PDF à chaque fois","Résiliable en ligne à tout moment"]]],
-note:"Nous ne modifions ni vos diplômes ni vos expériences, et nous n'inventons rien. Chaque recruteur règle son ATS à sa façon : un CV lisible évite d'être mal lu, il ne garantit pas un entretien."},
-en:{h:"A CV that recruitment software can read.",p:"Many employers sort applications with software called an ATS. We redo your CV so it is read correctly, then you upload it yourself on the job listing's site.",
-steps:["You send your current CV and the job you want.","We rewrite it and check how an ATS reads it.","You get Word and PDF files, ready to upload."],
+plans:[["cv","CV Europe","9,90 €","Paiement unique",["1 CV réécrit, en français ou en anglais","Mise en page lisible par les ATS","Mots-clés adaptés à une offre","Fichiers Word et PDF"]],
+["pack","Pack bilingue","14,90 €","Paiement unique",["2 CV, en français et en anglais","Mise en page lisible par les ATS","Mots-clés adaptés à une offre","1 lettre de motivation","Fichiers Word et PDF"]],
+["sub","Suivi candidatures","9,90 €","par mois, sans engagement",["Votre CV adapté à 10 offres par mois","Mots-clés de chaque annonce","Fichiers Word et PDF à chaque fois","Résiliable en ligne à tout moment"]]],
+opt:["Relecture humaine, 39 €","En option : une personne relit votre CV et vous propose ses corrections."],
+note:"L'IA reformule, elle ne doit rien inventer : relisez toujours votre CV avant de l'envoyer. Chaque recruteur règle son ATS à sa façon : un CV lisible évite d'être mal lu, il ne garantit pas un entretien."},
+en:{h:"A CV that recruitment software can read.",p:"Many employers sort applications with software called an ATS. Our tool rewrites your CV with AI so it is read correctly, then you upload it yourself on the job listing's site.",
+steps:["You upload your current CV and paste the job you want.","AI rewrites it with the job's keywords, in a readable format.","You check it, then download the Word and PDF files."],
 sheet:["Camille Martin","Customer service advisor","Experience","Customer advisor, Lyon, 2023 to 2026","Languages","Native French, English C1","Skills","Zendesk, Excel, dispute handling"],
 read:"What the ATS reads",f:[["Name","Camille Martin"],["Job title","Customer service advisor"],["Experience","3 years"],["Languages","French, English C1"],["Skills","3 found"]],cap:"Fictional example",
 best:"Most complete",soon:"Opening soon",buy:"Choose",
-plans:[["cv","Europe CV","€39","One-time payment",["1 CV redone, in French or English","Layout an ATS can read","Keywords matched to one job","Word and PDF files","1 revision, delivered in 3 working days"]],
-["pack","Bilingual pack","€69","One-time payment",["2 CVs, in French and English","Layout an ATS can read","Keywords matched to one job","1 cover letter to personalise","2 revisions, delivered in 3 working days"]],
-["sub","Application support","€29","per month, no commitment",["After a Europe CV or a Bilingual pack","Your CV adapted to 4 jobs a month","Keywords from each listing","Word and PDF files every time","Cancel online at any time"]]],
-note:"We never change your degrees or experience, and we make nothing up. Each recruiter sets up their ATS differently: a readable CV avoids being misread, it does not guarantee an interview."}};
+plans:[["cv","Europe CV","€9.90","One-time payment",["1 CV rewritten, in French or English","Layout an ATS can read","Keywords matched to one job","Word and PDF files"]],
+["pack","Bilingual pack","€14.90","One-time payment",["2 CVs, in French and English","Layout an ATS can read","Keywords matched to one job","1 cover letter","Word and PDF files"]],
+["sub","Application support","€9.90","per month, no commitment",["Your CV adapted to 10 jobs a month","Keywords from each listing","Word and PDF files every time","Cancel online at any time"]]],
+opt:["Human review, €39","Optional: a person reads your CV and suggests corrections."],
+note:"AI rewords, it must not invent anything: always check your CV before sending it. Each recruiter sets up their ATS differently: a readable CV avoids being misread, it does not guarantee an interview."}};
 function cvs(){const c=CV[L],s=c.sheet;$("cvb").innerHTML=`<div class="cvtop"><div><h2>${c.h}</h2><p>${c.p}</p><ol>${c.steps.map(x=>`<li>${x}</li>`).join("")}</ol></div><figure class="demo"><div class="sheet"><b>${s[0]}</b><p>${s[1]}</p>${[2,4,6].map(k=>`<h3>${s[k]}</h3><p>${s[k+1]}</p>`).join("")}</div><div class="read"><h3>${c.read}</h3><dl>${c.f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div><figcaption>${c.cap}</figcaption></figure></div>
-<div class="plans">${c.plans.map(([k,n,pr,per,li])=>`<article class="plan${k==="pack"?" top":""}"><h3>${n}${k==="pack"?`<small>${c.best}</small>`:""}</h3><p class="price">${pr}</p><p class="per">${per}</p><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul>${PAY[k]?`<a class="buy" href="${PAY[k]}" aria-label="${c.buy} ${n}">${c.buy}</a>`:`<span class="buy off">${c.soon}</span>`}</article>`).join("")}</div><p class="cvnote">${c.note}</p>`}
+<div class="plans">${c.plans.map(([k,n,pr,per,li])=>`<article class="plan${k==="pack"?" top":""}"><h3>${n}${k==="pack"?`<small>${c.best}</small>`:""}</h3><p class="price">${pr}</p><p class="per">${per}</p><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul>${PAY[k]?`<a class="buy" href="${PAY[k]}" aria-label="${c.buy} ${n}">${c.buy}</a>`:`<span class="buy off">${c.soon}</span>`}</article>`).join("")}</div><p class="cvopt"><b>${c.opt[0]}</b> ${c.opt[1]}</p><p class="cvnote">${c.note}</p>`}
 const PAGE=15;
 let L="fr";try{L=localStorage.getItem("jo-lang")||"fr"}catch(e){}
 const st={q:"",lv:"",c:"",s:"",f:false,n:PAGE,m:null};
