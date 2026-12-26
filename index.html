@@ -3,130 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job out · Emplois en Europe hors de France</title>
-<meta name="description" content="Trouvez un emploi en Europe hors de France : de vraies offres en Espagne, Irlande, Portugal, Suisse, Belgique et plus, du job sans diplôme au poste d'expert. Questionnaire en 4 étapes, gratuit et sans inscription.">
+<title>Job out : emplois en Europe hors de France</title>
+<meta name="description" content="Trouvez un emploi en Europe hors de France : des offres en Espagne, Irlande, Portugal, Suisse, Belgique et plus, du job sans diplôme au poste d'expert. Questionnaire en 4 étapes, gratuit et sans inscription.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Job out · Quels emplois en Europe sont faits pour vous ?">
-<meta property="og:description" content="De vraies offres hors de France, mises à jour chaque semaine. 4 questions, 30 secondes, gratuit.">
+<meta property="og:title" content="Job out : quels emplois en Europe sont faits pour vous ?">
+<meta property="og:description" content="Répondez à 4 questions et parcourez les offres hors de France, mises à jour chaque semaine. La recherche est gratuite et sans inscription.">
 <meta property="og:image" content="https://lassb9.github.io/jobout/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#bfdcf0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE light, calm, optimistic: a fresh start abroad
-   IDEA an open sky over Europe: soft clouds, floating country flags at different depths
-   PICTURE the sky hero with blurred and sharp flag tiles around a glass search card
-   COLOUR sky blue to white ground, ink #111, black pill buttons, green checks, flag colours as the only bright notes
-   TYPE Newsreader serif titles + Geist text
-   LAYOUT centred hero (title, lead, glass card, check pills), then a white list of rounded offer cards */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#111111,#eef1f5);--mut:light-dark(#5f6670,#9aa3ad);--line:light-dark(#e7eaee,#262c35);--card:light-dark(#ffffff,#151a22);--tint:light-dark(#f3f6fb,#121821);--sky1:light-dark(#bfdcf0,#0b1a2e);--sky2:light-dark(#e3eff7,#13233a);--ok:#1f9d55}
+/* IDEE un ciel d'Europe et une guirlande de drapeaux : chaque drapeau est un filtre de pays
+   TYPE Overpass, dessinée d'après les lettres des panneaux routiers
+   COULEUR ciel bleu, fond blanc, encre #14181f ; les drapeaux sont les seules couleurs vives
+   REGLES pas de pastilles, pas de cartes empilées, pas de flou, pas de flèches décoratives, aucun chiffre non calculé */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e131a);--ink:light-dark(#14181f,#eef1f5);--mut:light-dark(#555e6a,#a3acb8);--line:light-dark(#d9dfe6,#2a323d);--card:light-dark(#ffffff,#151b24);--tint:light-dark(#eef5fa,#161e29);--sky1:light-dark(#a9d2ee,#0b1a2e);--sky2:light-dark(#d8ebf7,#16283f);--cloud:light-dark(#ffffff,#1d3049);--ok:light-dark(#17693c,#6fd09a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:inherit}
-button,input,select{font:inherit;font-size:16px;color:inherit}
-:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
-.col{max-width:880px;margin:0 auto;padding:0 max(5vw,16px)}
-.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--bg) 100%)}
-.cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,light-dark(#ffffffe6,#ffffff14),transparent);pointer-events:none}
-.tiles{position:absolute;inset:0;pointer-events:none}
-.tile{position:absolute;width:var(--s);height:calc(var(--s)*.75);border-radius:calc(var(--s)*.26);box-shadow:0 10px 24px #0f172a33,inset 0 1px 0 #ffffff80;transform:rotate(var(--r));filter:blur(var(--b))}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1f6fd1;outline-offset:2px}
+.col{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2{font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2))}
+.cloud{position:absolute;display:block;fill:var(--cloud);pointer-events:none}
 nav{position:relative;z-index:2}
-nav .col{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:1120px}
-.logo{display:flex;align-items:center;gap:9px;font-family:Newsreader,Georgia,serif;font-size:22px;text-decoration:none}
-.logo svg{width:34px;height:34px;filter:drop-shadow(0 6px 10px #0f172a2e)}
-.logo em{font-style:italic}
-.lang{display:flex;background:light-dark(#ffffffb3,#ffffff14);border:1px solid light-dark(#ffffff,#ffffff1f);border-radius:99px;padding:3px;backdrop-filter:blur(8px)}
-.lang button{background:none;border:0;padding:4px 14px;min-height:34px;border-radius:99px;cursor:pointer;color:var(--mut);font-weight:500}
-.lang button[aria-pressed=true]{background:#111;color:#fff}
-header{position:relative;z-index:2;text-align:center;padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,96px)}
-.trust{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin:0 0 18px}
-.trust b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px #1f9d5533}
-h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(40px,6.4vw,66px);line-height:1.04;letter-spacing:-.02em;margin:0 auto;text-wrap:balance;max-width:13em}
-.lead{color:var(--mut);font-size:18px;max-width:34em;margin:16px auto 0;text-wrap:balance}
-.glass{margin:32px auto 0;max-width:640px;background:light-dark(#dbe7fbcc,#1a2432cc);border:1px solid light-dark(#ffffff,#ffffff1f);border-radius:22px;padding:22px;box-shadow:0 24px 60px -20px #0f172a40;backdrop-filter:blur(14px)}
-.glass h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;margin:0 0 14px}
-.search{display:flex;gap:8px;background:var(--card);border-radius:14px;padding:6px 6px 6px 16px;box-shadow:0 1px 2px #0f172a14}
-.search input{flex:1;border:0;background:none;min-height:46px;padding:0}
-.search input:focus{outline:none}
-.search button{background:#111;color:#fff;border:0;border-radius:99px;min-height:46px;padding:0 20px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 2px #00000080,0 10px 20px -10px #000000a0}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
-.chip{background:var(--card);border:1px solid transparent;border-radius:12px;min-height:44px;padding:0 16px;white-space:nowrap;cursor:pointer;font-weight:600;box-shadow:0 1px 2px #0f172a14}
-.chip:hover{border-color:light-dark(#c9d6ea,#2d3846)}
-.chip[aria-pressed=true]{background:#111;color:#fff}
-.checks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
-.checks li{display:flex;align-items:center;gap:8px;background:light-dark(#ffffffcc,#ffffff12);border-radius:99px;padding:5px 12px 5px 6px;font-size:14px;font-weight:500}
-.checks li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px}
-
-.tools{margin-top:40px;display:grid;gap:10px}
-.tools .search{border:1px solid var(--line)}
-.tools .chips{justify-content:flex-start;margin-top:0}
-.tools .chip{border-color:var(--line);min-height:40px}
-.wstep{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin-bottom:6px}
-.dots{display:flex;gap:6px}.dots i{width:22px;height:5px;border-radius:9px;background:light-dark(#ffffff,#2a3442)}.dots i.on{background:#111}
-:root[data-theme=dark] .dots i.on{background:#fff}
-.back{background:none;border:0;color:var(--mut);cursor:pointer;min-height:36px;padding:0 4px;font-size:14px}
+nav .col{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.logo span{white-space:nowrap}
+/* Onglets : le bord avant du trait part en premier, le bord arrière le rattrape */
+.tabs{position:relative;display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:none;border:0;min-height:44px;padding:4px 0;cursor:pointer;color:var(--mut);font-weight:600}
+.tabs button:hover,.tabs button[aria-pressed=true]{color:var(--ink)}
+.tabs button:focus-visible{outline-offset:-3px}
+.tabs .ink{position:absolute;bottom:0;height:3px;background:var(--ink);pointer-events:none}
+.lang{gap:12px}.lang button{color:var(--ink);min-width:36px}
+/* Guirlande */
+.line{position:relative;z-index:1;height:118px}
+.line svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.line path{fill:none;stroke:light-dark(#4b5b6b,#7c8a9a);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.fl{position:absolute;display:flex;align-items:flex-start;width:52px;height:44px;margin-left:-26px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 0;transform:rotate(var(--r,0deg))}
+.fl i{display:block;width:100%;height:37px;box-shadow:inset 0 0 0 1px #0000001f}
+.fl:hover i{box-shadow:inset 0 0 0 1px #0000001f,0 0 0 3px var(--ink)}
+header{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(28px,5vw,72px);align-items:start;padding-top:20px!important;padding-bottom:clamp(56px,8vw,104px)!important}
+h1{font-size:clamp(38px,4.6vw,56px);line-height:1.03;margin:0;padding-top:10px}
+.lead{font-size:19px;margin:20px 0 0;max-width:30em}
+.facts{margin:14px 0 0;color:light-dark(#3d4855,#a3acb8);max-width:32em}
+.wiz{background:var(--card);border-radius:10px;padding:clamp(18px,2.4vw,28px);overflow:hidden}
+.wstep{display:flex;justify-content:space-between;align-items:center;min-height:32px;font-size:15px;color:var(--mut)}
+.prog{height:4px;background:var(--line);margin:4px 0 20px}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .35s cubic-bezier(.3,.8,.3,1)}
+.wiz h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+.wiz h2:focus{outline:none}
+.back{background:none;border:0;cursor:pointer;min-height:32px;padding:0;text-decoration:underline;text-underline-offset:4px}
 .back[hidden]{display:none}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-.opt{background:var(--card);border:1px solid transparent;border-radius:14px;min-height:54px;padding:10px 14px;cursor:pointer;font-weight:600;text-align:left;box-shadow:0 1px 2px #0f172a14;line-height:1.3}
-.opt small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px}
-.opt:hover{border-color:light-dark(#9db8e3,#3b4a5e);transform:translateY(-1px)}
-.opt.any{background:#111;color:#fff}.opt.any small{color:#c9cdd3}
-.res{margin-top:40px;background:linear-gradient(135deg,light-dark(#e6f0fb,#14202f),light-dark(#f6f9fd,#111823));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
-.res h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
-.res .prof{color:var(--mut);margin:0 0 16px}
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 18px;padding:0;list-style:none}
-.tips li{background:var(--card);border-radius:14px;padding:14px 16px;font-size:15px;box-shadow:0 1px 2px #0f172a0f}
-.tips b{display:block;font-size:13px;color:var(--mut);font-weight:500;margin-bottom:2px}
-.ract{display:flex;flex-wrap:wrap;gap:8px}
-.pill{background:#111;color:#fff;border:0;border-radius:99px;min-height:44px;padding:0 20px;font-weight:600;cursor:pointer}
-.pill.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.score{font-size:13px;font-weight:700;color:#fff;background:var(--ok);border-radius:99px;padding:3px 10px;white-space:nowrap}
-.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:8px 0 16px}
-.sel{display:flex;flex-wrap:wrap;gap:8px}
-.sel select{border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:40px;padding:0 14px;cursor:pointer;max-width:100%}
-.chk{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:0 14px}
-.chk input{width:16px;height:16px;accent-color:#111}
-.count{color:var(--mut);font-size:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.opt{background:none;border:0;border-top:1px solid var(--line);min-height:50px;padding:9px 0;cursor:pointer;font-weight:600;text-align:left;line-height:1.3}
+.opt small{display:block;font-weight:400;color:var(--mut);font-size:15px}
+.opt:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.opt.any{grid-column:1/-1;background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:9px 16px;margin-bottom:8px}
+.opt.any small{color:inherit;opacity:.8}
+.opt.any+.opt,.opt.any+.opt+.opt{border-top:0}
+.search{display:flex;gap:8px}
+.search input{flex:1;border:1px solid light-dark(#8b95a1,#4c5866);border-radius:6px;background:var(--card);min-height:52px;padding:0 16px}
+.search button,.pill,.more{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:6px;min-height:52px;padding:0 22px;font-weight:600;cursor:pointer}
+.search button:hover,.pill:hover,.more:hover{background:light-dark(#343c48,#c9d1db);border-color:light-dark(#343c48,#c9d1db)}
+.pill.ghost{background:none;color:var(--ink)}
+.pill.ghost:hover{background:var(--tint);border-color:var(--ink)}
+.tools{margin-top:56px}
+.tools .tabs{margin:18px 0 0}
+@media(max-width:960px){.cloud{display:none}}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px 0 18px}
+.sel{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.sel select{border:1px solid light-dark(#8b95a1,#4c5866);background:var(--card);border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer;max-width:100%}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+/* Interrupteur : le bouton s'écrase sous le doigt puis reprend sa forme */
+.chk input{appearance:none;flex:none;width:46px;height:26px;margin:0;border-radius:13px;background:light-dark(#8b95a1,#4c5866);position:relative;cursor:pointer;transition:background .2s}
+.chk input::before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:10px;background:#fff;transition:left .28s cubic-bezier(.3,1.5,.5,1),width .16s,height .16s,top .16s}
+.chk input:checked{background:light-dark(#17693c,#2c8f58)}
+.chk input:checked::before{left:23px}
+.chk:active input::before{width:27px;height:16px;top:5px}
+.chk:active input:checked::before{left:16px}
+.count{color:var(--mut)}
+.res{margin-top:56px;scroll-margin-top:24px}
+.res h2{font-size:clamp(28px,3.8vw,42px);line-height:1.08;margin:0 0 8px}
+.res .prof{color:var(--mut);margin:0 0 22px;max-width:44em}
+.tips{margin:0 0 24px;max-width:820px}
+.tips div{display:grid;grid-template-columns:260px minmax(0,1fr);gap:4px 24px;padding:12px 0;border-top:1px solid var(--line)}
+.tips dt{color:var(--mut)}.tips dd{margin:0;font-weight:600}
+.ract{display:flex;flex-wrap:wrap;gap:10px}
 ul{list-style:none;margin:0;padding:0}
-#list{display:grid;gap:10px;background:var(--tint);border:1px solid var(--line);border-radius:22px;padding:10px}
-.job a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px;background:var(--card);border-radius:14px;text-decoration:none;box-shadow:0 1px 2px #0f172a0f;transition:box-shadow .15s,transform .15s}
-.job a:hover{box-shadow:0 12px 28px -12px #0f172a40;transform:translateY(-1px)}
-.flag{grid-row:1/3;width:48px;height:36px;border-radius:7px;box-shadow:inset 0 0 0 1px #0000001a,inset 0 1px 0 #ffffff80}
-.job h2{font-size:17px;font-weight:600;margin:0;line-height:1.35}
-.job .m{grid-column:2;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:2px 12px}
-.job .r{grid-row:1/3;grid-column:3;display:flex;align-items:center;gap:12px}
-.lvl{font-size:13px;font-weight:500;border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
-.fr{color:var(--ok);font-weight:500}
-.arrow{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;font-size:15px}
-.empty{padding:48px 0;color:var(--mut);text-align:center}
-.more{display:block;margin:24px auto 0;background:#111;color:#fff;border:0;border-radius:99px;min-height:48px;padding:0 26px;cursor:pointer;font-weight:600;box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 2px #00000080,0 14px 28px -12px #000000a0}
-footer{margin-top:72px;padding:28px 0 44px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer p{margin:0 0 6px}
-@media(max-width:700px){.tiles{display:none}}
-@media(max-width:600px){.job a{grid-template-columns:40px minmax(0,1fr)}.flag{width:40px;height:30px;grid-row:1}.job .m{grid-column:1/3}.job .r{grid-row:auto;grid-column:1/3;justify-content:space-between;margin-top:6px}.search button{padding:0 14px}}
-@media(prefers-reduced-motion:no-preference){.tile.near{animation:float 7s ease-in-out infinite alternate}@keyframes float{to{translate:0 -10px}}}
+#list{border-top:2px solid var(--ink)}
+.job{border-bottom:1px solid var(--line)}
+.job a{display:grid;grid-template-columns:44px minmax(0,1fr) 210px 120px 104px;gap:0 20px;align-items:center;padding:16px 0;text-decoration:none}
+.job a:hover{background:var(--tint);box-shadow:-12px 0 0 var(--tint),12px 0 0 var(--tint)}
+.flag{width:44px;height:32px;box-shadow:inset 0 0 0 1px #0000001f}
+.job h2{font-size:18px;font-weight:600;letter-spacing:0;margin:0;line-height:1.3;text-wrap:pretty}
+.job a:hover h2{text-decoration:underline;text-underline-offset:3px}
+.job p{margin:2px 0 0;color:var(--mut);font-size:16px}
+.job .fr{color:var(--ok);font-weight:600}
+.job .d{color:var(--mut);text-align:right}
+.empty{padding:48px 0;color:var(--mut)}
+.more{display:block;margin:28px 0 0}
+footer{margin-top:80px;padding:28px 0 44px;border-top:1px solid var(--line);color:var(--mut);font-size:16px}
+footer p{margin:0 0 6px;max-width:52em}
+@media(max-width:960px){header{grid-template-columns:minmax(0,1fr)}.wiz{max-width:640px}}
+@media(max-width:760px){.line{height:92px}.fl{width:44px;margin-left:-22px}.fl i{height:31px}.job a{grid-template-columns:36px auto minmax(0,1fr);gap:0 14px;align-items:start}.job a>div{grid-column:2/4}.flag{width:36px;height:27px;margin-top:2px}.job .pl,.job .lv,.job .d{text-align:left;font-size:16px}.job .pl{grid-column:2/4}.job .lv{grid-column:2}.tips div{grid-template-columns:minmax(0,1fr)}.sel{width:100%}.sel select{flex:1 1 140px}}
+@media(max-width:430px){.opts{column-gap:16px}.search button{padding:0 14px}}
+@media(prefers-reduced-motion:no-preference){.fwd{animation:fwd .24s cubic-bezier(.2,.8,.3,1)}.bwd{animation:bwd .24s cubic-bezier(.2,.8,.3,1)}@keyframes fwd{from{translate:28px 0;opacity:0}}@keyframes bwd{from{translate:-28px 0;opacity:0}}
+.tabs .ink.r{transition:right .16s ease-out,left .34s cubic-bezier(.3,.9,.3,1)}.tabs .ink.l{transition:left .16s ease-out,right .34s cubic-bezier(.3,.9,.3,1)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="hero">
-<div class="cloud" style="width:620px;height:260px;left:-160px;top:60px"></div>
-<div class="cloud" style="width:520px;height:220px;right:-140px;top:240px"></div>
-<div class="cloud" style="width:900px;height:260px;left:15%;bottom:-120px"></div>
-<div class="tiles" id="tiles" aria-hidden="true"></div>
+<svg class="cloud" style="width:300px;left:-70px;bottom:36px" viewBox="0 -14 200 74" aria-hidden="true"><path d="M24 60a20 20 0 0 1-2-40 30 30 0 0 1 54-8 24 24 0 0 1 40 6 18 18 0 0 1 30 6 18 18 0 0 1 24 8 14 14 0 0 1 6 28z"/></svg>
+<svg class="cloud" style="width:230px;left:33%;bottom:-14px" viewBox="0 -14 200 74" aria-hidden="true"><path d="M24 60a20 20 0 0 1-2-40 30 30 0 0 1 54-8 24 24 0 0 1 40 6 18 18 0 0 1 30 6 18 18 0 0 1 24 8 14 14 0 0 1 6 28z"/></svg>
+<svg class="cloud" style="width:240px;right:-70px;bottom:6px" viewBox="0 -14 200 74" aria-hidden="true"><path d="M24 60a20 20 0 0 1-2-40 30 30 0 0 1 54-8 24 24 0 0 1 40 6 18 18 0 0 1 30 6 18 18 0 0 1 24 8 14 14 0 0 1 6 28z"/></svg>
 <nav><div class="col">
-  <a class="logo" href="#" aria-label="Job out"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8e6"/><stop offset="1" stop-color="#e6f1fa"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#lg1)"/><ellipse cx="22" cy="46" rx="16" ry="7" fill="#fff" opacity=".95"/><ellipse cx="34" cy="43" rx="10" ry="7" fill="#fff" opacity=".95"/><path d="M12 40c8-2 14-7 19-13" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 5"/><path d="M50 12 23 24l9 4 3 10z" fill="#111"/><path d="M50 12 32 28l3 10z" fill="#3b4250"/><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#lg2)"/><rect x="2.5" y="2.5" width="59" height="59" rx="16.5" fill="none" stroke="#fff" stroke-opacity=".8"/></svg><span>Job <em>out</em></span></a>
-  <div class="lang" role="group" aria-label="Langue / Language"><button id="lfr" aria-pressed="true">FR</button><button id="len" aria-pressed="false">EN</button></div>
+  <a class="logo" href="#" aria-label="Job out"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8e6"/><stop offset="1" stop-color="#e6f1fa"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#lg1)"/><ellipse cx="22" cy="46" rx="16" ry="7" fill="#fff" opacity=".95"/><ellipse cx="34" cy="43" rx="10" ry="7" fill="#fff" opacity=".95"/><path d="M12 40c8-2 14-7 19-13" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 5"/><path d="M50 12 23 24l9 4 3 10z" fill="#111"/><path d="M50 12 32 28l3 10z" fill="#3b4250"/><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#lg2)"/><rect x="2.5" y="2.5" width="59" height="59" rx="16.5" fill="none" stroke="#fff" stroke-opacity=".8"/></svg><span>Job out</span></a>
+  <div class="lang tabs" id="lang" role="group" aria-label="Langue / Language"><button id="lfr" aria-pressed="true">FR</button><button id="len" aria-pressed="false">EN</button><i class="ink"></i></div>
 </div></nav>
+<div class="line" id="line" role="group" aria-label="Pays"></div>
 <header class="col">
-  <p class="trust"><b></b><span id="trust"></span></p>
-  <h1 data-i="title">Quels emplois en Europe sont faits pour vous ?</h1>
-  <p class="lead" data-i="lead">Répondez à 4 questions sur votre métier, votre niveau et vos langues. Nous vous montrons les vraies offres hors de France qui vous correspondent.</p>
-  <div class="glass" id="wiz" aria-live="polite"></div>
-  <ul class="checks"><li data-i="c1">Mis à jour chaque semaine</li><li data-i="c2">100 % gratuit</li><li data-i="c3">Sans inscription</li><li data-i="c4">30 secondes</li></ul>
+  <div><h1 data-i="title">Quels emplois en Europe sont faits pour vous ?</h1>
+  <p class="lead" data-i="lead"></p>
+  <p class="facts" id="facts"></p></div>
+  <div class="wiz" id="wiz"></div>
 </header>
 </div>
 
@@ -137,7 +146,7 @@ footer p{margin:0 0 6px}
     <input id="q" type="search" data-ip="ph" placeholder="Métier, entreprise, ville" aria-label="Recherche" autocomplete="off">
     <button type="submit" data-i="go">Rechercher</button>
   </form>
-  <div class="chips" id="chips" role="group" aria-label="Niveau"></div>
+  <div class="tabs" id="chips" role="group" aria-label="Niveau"></div>
 </div>
 <div class="bar">
     <div class="sel">
@@ -153,14 +162,14 @@ footer p{margin:0 0 6px}
 </main>
 
 <footer><div class="col">
-  <p data-i="f1">Offres réelles relevées le 26 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.</p>
+  <p data-i="f1">Offres relevées le 26 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.</p>
   <p data-i="f2">Niveau et secteur sont estimés par Job out à partir de l'intitulé.</p>
 </div></footer>
 
 <script>
 {
-const T={fr:{title:"Quels emplois en Europe sont faits pour vous ?",lead:"Répondez à 4 questions sur votre métier, votre niveau et vos langues. Nous vous montrons les vraies offres hors de France qui vous correspondent.",ask:"Quel poste cherchez-vous ?",c4:"30 secondes",c1:"Mis à jour chaque semaine",c2:"100 % gratuit",c3:"Sans inscription",trust:(n,c)=>n+" offres réelles dans "+c+" pays",ph:"Métier, entreprise, ville",go:"Rechercher",frOnly:"Francophones recherchés",more:"Voir plus d'offres",f1:"Offres réelles relevées le 26 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.",f2:"Niveau et secteur sont estimés par Job out à partir de l'intitulé.",allL:"Tous niveaux",allC:"Tous les pays",allS:"Tous les secteurs",n:k=>k+(k>1?" offres":" offre"),ago:d=>d<=0?"Aujourd'hui":d===1?"Hier":"Il y a "+d+" j",frTag:"Francophone",empty:"Aucune offre ne correspond. Essayez un autre mot-clé ou un autre filtre."},
-en:{title:"Which jobs in Europe are right for you?",lead:"Answer 4 questions about your field, level and languages. We show you the real jobs outside France that fit you.",ask:"What job are you looking for?",c4:"30 seconds",c1:"Updated every week",c2:"100% free",c3:"No sign-up",trust:(n,c)=>n+" real jobs in "+c+" countries",ph:"Job, company, city",go:"Search",frOnly:"French speakers wanted",more:"Show more jobs",f1:"Real jobs collected on 26 December 2026 from Indeed, LinkedIn, Workable and employers' career sites. Each link opens the original listing, where you apply directly.",f2:"Level and sector are estimated by Job out from the job title.",allL:"All levels",allC:"All countries",allS:"All sectors",n:k=>k+(k>1?" jobs":" job"),ago:d=>d<=0?"Today":d===1?"Yesterday":d+" days ago",frTag:"French speaker",empty:"No jobs match. Try another keyword or filter."}};
+const T={fr:{title:"Quels emplois en Europe sont faits pour vous ?",lead:"Répondez à 4 questions sur votre métier, votre niveau et vos langues : nous trions les offres hors de France selon votre profil.",ask:"Quel poste cherchez-vous ?",facts:(n,c)=>`${n} offres dans ${c} pays, mises à jour chaque semaine. La recherche est gratuite et sans inscription.`,flag:(c,n)=>`${c}, ${n} offre${n>1?"s":""}`,ph:"Métier, entreprise, ville",go:"Rechercher",frOnly:"Francophones recherchés",more:"Voir plus d'offres",f1:"Offres relevées le 26 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.",f2:"Niveau et secteur sont estimés par Job out à partir de l'intitulé.",allL:"Tous niveaux",allC:"Tous les pays",allS:"Tous les secteurs",n:k=>k+(k>1?" offres":" offre"),ago:d=>d<=0?"Aujourd'hui":d===1?"Hier":"Il y a "+d+" jours",frTag:"francophones recherchés",empty:"Aucune offre ne correspond. Essayez un autre mot-clé ou un autre filtre."},
+en:{title:"Which jobs in Europe are right for you?",lead:"Answer 4 questions about your field, level and languages, and we sort the jobs outside France by how well they fit you.",ask:"What job are you looking for?",facts:(n,c)=>`${n} jobs in ${c} countries, updated every week. Searching is free and needs no account.`,flag:(c,n)=>`${c}, ${n} job${n>1?"s":""}`,ph:"Job, company, city",go:"Search",frOnly:"French speakers wanted",more:"Show more jobs",f1:"Jobs collected on 26 December 2026 from Indeed, LinkedIn, Workable and employers' career sites. Each link opens the original listing, where you apply directly.",f2:"Level and sector are estimated by Job out from the job title.",allL:"All levels",allC:"All countries",allS:"All sectors",n:k=>k+(k>1?" jobs":" job"),ago:d=>d<=0?"Today":d===1?"Yesterday":d+" days ago",frTag:"French speakers wanted",empty:"No jobs match. Try another keyword or filter."}};
 const LV={nd:["Sans diplôme","No degree needed"],jr:["Débutant","Entry level"],md:["Confirmé","Experienced"],sr:["Expert","Senior / expert"]};
 const SC={hosp:["Hôtellerie-restauration","Hospitality"],log:["Logistique","Logistics"],cs:["Service client","Customer service"],sales:["Vente et marketing","Sales & marketing"],health:["Santé","Healthcare"],fin:["Finance","Finance"],tech:["Tech et IT","Tech & IT"],eng:["Ingénierie","Engineering"],mgmt:["Direction","Management"],edu:["Enseignement","Education"],admin:["Administration et RH","Admin & HR"],svc:["Services et sécurité","Services & security"]};
 const C={EU:["Télétravail (Europe)","Remote (Europe)"],BG:["Bulgarie","Bulgaria"],GR:["Grèce","Greece"],IT:["Italie","Italy"],PL:["Pologne","Poland"],DK:["Danemark","Denmark"],BE:["Belgique","Belgium"],DE:["Allemagne","Germany"],ES:["Espagne","Spain"],IE:["Irlande","Ireland"],LU:["Luxembourg","Luxembourg"],NL:["Pays-Bas","Netherlands"],PT:["Portugal","Portugal"],SE:["Suède","Sweden"],CH:["Suisse","Switzerland"]};
@@ -391,14 +400,23 @@ const F=Object.fromEntries(Object.entries(SV).map(([k,v])=>[k,`url('data:image/s
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const D=RAW.map(r=>{const[y,m,d]=r[6].split("-").map(Number);return{t:r[0],co:r[1],city:r[2],cc:r[3],sc:r[4],lv:r[5],days:Math.round((today-new Date(y,m-1,d))/864e5),url:r[7],fr:!!r[8]}}).sort((a,b)=>a.days-b.days);
 
-const T0=[["ES",70,"14%","12%",-8,0],["IE",48,"6%","38%",6,3],["CH",56,"18%","70%",10,0],["PT",40,"30%","4%",-4,4],["IT",64,"82%","10%",8,0],["NL",44,"90%","36%",-6,3],["SE",58,"78%","64%",-10,0],["LU",38,"70%","86%",4,4],["DE",46,"24%","88%",-6,2],["GR",36,"92%","82%",12,5],["BE",42,"62%","6%",-12,3],["PL",34,"40%","94%",6,5]];
-document.getElementById("tiles").innerHTML=T0.map(([c,sz,x,y,r,b])=>`<span class="tile ${b?"far":"near"}" style="--s:${sz}px;--r:${r}deg;--b:${b}px;left:${x};top:${y};background:${F[c]}"></span>`).join("");
+// Guirlande de drapeaux : les pays qui ont le plus d'offres, un clic filtre la liste.
+const NB={};D.forEach(x=>{if(x.cc!=="EU")NB[x.cc]=(NB[x.cc]||0)+1});
+const flags=[];
+function garland(){const el=$("line"),w=el.clientWidth,small=w<760,max=Math.max(5,Math.floor(w/(small?72:88)));
+const cs=Object.keys(NB).sort((a,b)=>NB[b]-NB[a]).slice(0,max),sag=small?34:52;
+el.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 ${sag*2/el.clientHeight*100} 100 0"/></svg>`+cs.map((c,k)=>{const t=(k+.5)/cs.length,l=T[L].flag(C[c][i()],NB[c]);return `<button type="button" class="fl" data-c="${c}" title="${l}" aria-label="${l}" style="left:${t*100}%;top:${4*sag*t*(1-t)}px"><i style="background:${F[c]}"></i></button>`}).join("");
+flags.length=0;el.querySelectorAll(".fl").forEach((e,k)=>{const t=(k+.5)/cs.length,rest=Math.atan(4*sag*(1-2*t)/w)*57.3;flags.push({e,rest,a:0,v:0});e.style.setProperty("--r",rest.toFixed(2)+"deg")})}
+// Les drapeaux penchent selon la vitesse de la souris, puis se reposent.
+let raf=0,px=0;const calm=matchMedia("(prefers-reduced-motion:reduce)");
+function sway(){let on=false;for(const f of flags){f.v+=-f.a*.045;f.v*=.93;f.a+=f.v;if(Math.abs(f.a)>.05||Math.abs(f.v)>.05)on=true;else f.a=f.v=0;f.e.style.setProperty("--r",(f.rest+f.a).toFixed(2)+"deg")}raf=on?requestAnimationFrame(sway):0}
 
-const WZ={fr:{step:(a,b)=>`Étape ${a} sur ${b}`,back:"← Retour",q:["Dans quel domaine voulez-vous travailler ?","Quel est votre niveau ?","Quelles langues parlez-vous ?","Où aimeriez-vous partir ?"],any:["Je suis ouvert à tout","Montrez-moi tous les domaines"],anyC:["Peu importe","Tous les pays"],lv:[["nd","Sans diplôme","Ou peu d'expérience"],["jr","Débutant","Jeune diplômé, 0 à 2 ans"],["md","Confirmé","3 à 7 ans d'expérience"],["sr","Expert ou manager","8 ans et plus"]],lg:[["fr","Français seulement","Pas encore à l'aise en anglais"],["en","Français et anglais","Niveau professionnel"],["plus","Français, anglais et une autre","Allemand, espagnol, néerlandais…"]],title:n=>n?`${n} offres vous correspondent.`:"Aucune offre ne correspond encore.",none:"Essayez « Je suis ouvert à tout » ou « Peu importe » pour élargir.",prof:(a,b,c,d)=>`Votre profil : ${a}, ${b}, ${c}, ${d}.`,t1:"Où vous avez le plus de chances",t2:"Les métiers qui vous recrutent",t3:"Le conseil Job out",fr0:n=>n>0?`Avec l'anglais, ${n} offres de plus s'ouvriraient à vous. C'est le levier n°1.`:"Toutes les offres adaptées à votre profil acceptent le français.",frT:"Vous avez l'anglais : la plupart des offres vous sont ouvertes. Mettez-le en avant dès le titre de votre CV.",frP:"Votre troisième langue est rare : ciblez les postes qui la demandent, la concurrence y est plus faible.",redo:"Modifier mes réponses",all:"Voir toutes les offres",match:"Correspondance"},
-en:{step:(a,b)=>`Step ${a} of ${b}`,back:"← Back",q:["Which field do you want to work in?","What is your level?","Which languages do you speak?","Where would you like to go?"],any:["I'm open to anything","Show me every field"],anyC:["Anywhere","All countries"],lv:[["nd","No degree","Or little experience"],["jr","Entry level","Graduate, 0 to 2 years"],["md","Experienced","3 to 7 years"],["sr","Expert or manager","8 years or more"]],lg:[["fr","French only","Not yet comfortable in English"],["en","French and English","Professional level"],["plus","French, English and another","German, Spanish, Dutch…"]],title:n=>n?`${n} jobs match you.`:"No job matches yet.",none:"Try “I'm open to anything” or “Anywhere” to widen it.",prof:(a,b,c,d)=>`Your profile: ${a}, ${b}, ${c}, ${d}.`,t1:"Where your chances are best",t2:"Jobs hiring people like you",t3:"Job out tip",fr0:n=>n>0?`With English, ${n} more jobs would open up to you. It's the biggest lever.`:"Every job that fits your profile accepts French.",frT:"You speak English: most jobs are open to you. Put it right in your CV headline.",frP:"Your third language is rare: target jobs that ask for it, competition is lower there.",redo:"Change my answers",all:"See all jobs",match:"Match"}};
+const WZ={fr:{step:(a,b)=>`Étape ${a} sur ${b}`,back:"Retour",q:["Dans quel domaine voulez-vous travailler ?","Quel est votre niveau ?","Quelles langues parlez-vous ?","Où aimeriez-vous partir ?"],any:["Je suis ouvert à tout","Montrez-moi tous les domaines"],anyC:["Peu importe","Tous les pays"],lv:[["nd","Sans diplôme","Ou peu d'expérience"],["jr","Débutant","Jeune diplômé, 0 à 2 ans"],["md","Confirmé","3 à 7 ans d'expérience"],["sr","Expert ou manager","8 ans et plus"]],lg:[["fr","Français seulement","Pas encore à l'aise en anglais"],["en","Français et anglais","Niveau professionnel"],["plus","Français, anglais et une autre","Allemand, espagnol, néerlandais…"]],title:n=>n?`${n} offre${n>1?"s":""} pour votre profil, les plus proches d'abord`:"Aucune offre pour ce profil cette semaine",none:"Essayez « Je suis ouvert à tout » ou « Peu importe » pour élargir.",prof:(a,b,c,d)=>`Votre profil : ${a}, ${b}, ${c}, ${d}.`,t1:"Pays avec le plus d'offres",t2:"Secteurs avec le plus d'offres",t3:"Notre conseil",fr0:n=>n>0?`Avec l'anglais, ${n} offres de plus s'ouvriraient à vous.`:"Toutes les offres adaptées à votre profil acceptent le français.",frT:"Vous avez l'anglais : la plupart des offres vous sont ouvertes. Mettez-le en avant dès le titre de votre CV.",frP:"Ciblez les postes qui demandent votre troisième langue, et citez-la dans le titre de votre CV.",redo:"Modifier mes réponses",all:"Voir toutes les offres",why:["votre domaine","votre niveau","votre pays"],com:"Correspond à"},
+en:{step:(a,b)=>`Step ${a} of ${b}`,back:"Back",q:["Which field do you want to work in?","What is your level?","Which languages do you speak?","Where would you like to go?"],any:["I'm open to anything","Show me every field"],anyC:["Anywhere","All countries"],lv:[["nd","No degree","Or little experience"],["jr","Entry level","Graduate, 0 to 2 years"],["md","Experienced","3 to 7 years"],["sr","Expert or manager","8 years or more"]],lg:[["fr","French only","Not yet comfortable in English"],["en","French and English","Professional level"],["plus","French, English and another","German, Spanish, Dutch…"]],title:n=>n?`${n} job${n>1?"s":""} for your profile, closest first`:"No job for this profile this week",none:"Try “I'm open to anything” or “Anywhere” to widen it.",prof:(a,b,c,d)=>`Your profile: ${a}, ${b}, ${c}, ${d}.`,t1:"Countries with most jobs",t2:"Sectors with most jobs",t3:"Our advice",fr0:n=>n>0?`With English, ${n} more jobs would open up to you.`:"Every job that fits your profile accepts French.",frT:"You speak English: most jobs are open to you. Put it right in your CV headline.",frP:"Target the jobs that ask for your third language, and name it in your CV headline.",redo:"Change my answers",all:"See all jobs",why:["your field","your level","your country"],com:"Matches"}};
 const ORD={nd:0,jr:1,md:2,sr:3};
 const XL=/german|allemand|deutsch|dutch|néerlandais|spanish|espagnol|italian|italien|portugu/i;
-const wz={step:0,a:{}};
+const wz={step:0,last:0,a:{}};
+const why=(x,p)=>{const w=WZ[L].why,o=[x.sc===p.sec&&w[0],x.lv===p.lv&&w[1],x.cc===p.cc&&w[2]].filter(Boolean).join(", ");return o&&WZ[L].com+" "+o};
 function score(x,p){if(p.lang==="fr"&&!x.fr)return 0;let s=0;
 s+=p.sec==="any"?28:x.sc===p.sec?40:4;
 const d=Math.abs(ORD[x.lv]-ORD[p.lv]);s+=d===0?30:d===1?14:0;
@@ -411,18 +429,20 @@ if(k===0)o=[["any",w.any[0],w.any[1]],...Object.entries(SC).map(([c,v])=>[c,v[i(
 if(k===1)o=w.lv.map(b=>opt("lv",b)).join("");
 if(k===2)o=w.lg.map(b=>opt("lang",b)).join("");
 if(k===3){const used=[...new Set(D.map(x=>x.cc))].filter(c=>c!=="EU").sort((a,b)=>C[a][i()].localeCompare(C[b][i()],L));o=[["any",w.anyC[0],w.anyC[1]],...used.map(c=>[c,C[c][i()],T[L].n(D.filter(x=>x.cc===c).length)])].map(b=>opt("cc",b)).join("")}
-$("wiz").innerHTML=`<div class="wstep"><button type="button" class="back" id="wb"${k?"":" hidden"}>${w.back}</button><span>${w.step(k+1,n)}</span><span class="dots">${[0,1,2,3].map(j=>`<i class="${j<=k?"on":""}"></i>`).join("")}</span></div><h2>${w.q[k]}</h2><div class="opts">${o}</div>`}
+const d=k-wz.last,from=(wz.last+1)/n*100;wz.last=k;
+$("wiz").innerHTML=`<div class="wstep"><span>${w.step(k+1,n)}</span><button type="button" class="back" id="wb"${k?"":" hidden"}>${w.back}</button></div><div class="prog"><i style="width:${from}%"></i></div><div class="${d>0?"fwd":d<0?"bwd":""}"><h2 tabindex="-1">${w.q[k]}</h2><div class="opts">${o}</div></div>`;
+const bar=$("wiz").querySelector(".prog i");bar.offsetWidth;bar.style.width=(k+1)/n*100+"%"}
 function opt(key,[v,l,sub]){return `<button type="button" class="opt${v==="any"?" any":""}" data-k="${key}" data-v="${v}">${esc(l)}${sub?`<small>${esc(sub)}</small>`:""}</button>`}
 function result(){const w=WZ[L],p=st.m,r=filtered(),el=$("res");if(!p){el.hidden=true;return}
 el.hidden=false;
 const lbl=(arr,v)=>(arr.find(b=>b[0]===v)||[])[1]||"";
-const secL=p.sec==="any"?w.any[0].toLowerCase():SC[p.sec][i()].toLowerCase();
+const secL=p.sec==="any"?w.any[0].toLowerCase():SC[p.sec][i()];
 const ccL=p.cc==="any"?w.anyC[1].toLowerCase():C[p.cc][i()];
 const top=(f,lab)=>{const m={};r.forEach(x=>m[f(x)]=(m[f(x)]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,c])=>`${lab(k)} (${c})`).join(", ")||"–"};
 let tip;if(p.lang==="fr"){const more=D.filter(x=>score(x,{...p,lang:"en"})>=50).length-r.length;tip=w.fr0(Math.max(0,more))}else tip=p.lang==="plus"?w.frP:w.frT;
-el.innerHTML=`<h2>${w.title(r.length)}</h2><p class="prof">${esc(w.prof(secL,lbl(w.lv,p.lv).toLowerCase(),lbl(w.lg,p.lang).toLowerCase(),ccL))}${r.length?"":" "+w.none}</p>${r.length?`<ul class="tips"><li><b>${w.t1}</b>${esc(top(x=>x.cc,c=>C[c][i()]))}</li><li><b>${w.t2}</b>${esc(top(x=>x.sc,c=>SC[c][i()]))}</li><li><b>${w.t3}</b>${esc(tip)}</li></ul>`:""}<div class="ract"><button type="button" class="pill" id="redo">${w.redo}</button><button type="button" class="pill ghost" id="all">${w.all}</button></div>`}
+el.innerHTML=`<h2>${w.title(r.length)}</h2><p class="prof">${esc(w.prof(secL,lbl(w.lv,p.lv).toLowerCase(),lbl(w.lg,p.lang).toLowerCase(),ccL))}${r.length?"":" "+w.none}</p>${r.length?`<dl class="tips"><div><dt>${w.t1}</dt><dd>${esc(top(x=>x.cc,c=>C[c][i()]))}</dd></div><div><dt>${w.t2}</dt><dd>${esc(top(x=>x.sc,c=>SC[c][i()]))}</dd></div><div><dt>${w.t3}</dt><dd>${esc(tip)}</dd></div></dl>`:""}<div class="ract"><button type="button" class="pill" id="redo">${w.redo}</button><button type="button" class="pill ghost" id="all">${w.all}</button></div>`}
 const PAGE=15;
-let L="fr";try{L=localStorage.getItem("jo-lang")||"fr"}catch(e){}
+let booted=false,L="fr";try{L=localStorage.getItem("jo-lang")||"fr"}catch(e){}
 const st={q:"",lv:"",c:"",s:"",f:false,n:PAGE,m:null};
 const $=id=>document.getElementById(id);
 const i=()=>L==="fr"?0:1;
@@ -430,31 +450,38 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 function filtered(){const q=norm(st.q.trim());let r=D.filter(x=>(!q||norm([x.t,x.co,x.city,C[x.cc][0],C[x.cc][1]].join(" ")).includes(q))&&(!st.lv||x.lv===st.lv)&&(!st.c||x.cc===st.c)&&(!st.s||x.sc===st.s)&&(!st.f||x.fr));if(st.m){r=r.map(x=>({...x,sc2:score(x,st.m)})).filter(x=>x.sc2>=50).sort((a,b)=>b.sc2-a.sc2||a.days-b.days)}return r}
 function render(){result();const t=T[L],r=filtered();$("cnt").textContent=t.n(r.length);
-$("list").innerHTML=r.length?r.slice(0,st.n).map(x=>`<li class="job"><a href="${x.url}" target="_blank" rel="noopener"><i class="flag" style="background:${F[x.cc]||F.EU}"></i><h2>${esc(x.t)}</h2><span class="m"><span>${esc(x.co)}</span><span>${x.city?esc(x.city)+", ":""}${esc(C[x.cc][i()])}</span><span>${t.ago(x.days)}</span>${x.fr?`<span class="fr">${t.frTag}</span>`:""}</span><span class="r">${x.sc2?`<span class="score" title="${WZ[L].match}">${x.sc2} %</span>`:""}<span class="lvl ${x.lv}">${esc(LV[x.lv][i()])}</span><span class="arrow" aria-hidden="true">↗</span></span></a></li>`).join(""):`<li class="empty">${t.empty}</li>`;
+$("list").innerHTML=r.length?r.slice(0,st.n).map(x=>`<li class="job"><a href="${x.url}" target="_blank" rel="noopener"><i class="flag" style="background:${F[x.cc]||F.EU}"></i><div><h2>${esc(x.t)}</h2><p>${esc(x.co)}${x.fr?`, <span class="fr">${t.frTag}</span>`:""}</p>${st.m&&why(x,st.m)?`<p class="why">${why(x,st.m)}</p>`:""}</div><span class="pl">${x.city&&x.city!==C[x.cc][i()]&&x.cc!=="EU"?esc(x.city)+", ":""}${esc(C[x.cc][i()])}</span><span class="lv">${esc(LV[x.lv][i()])}</span><span class="d">${t.ago(x.days)}</span></a></li>`).join(""):`<li class="empty">${t.empty}</li>`;
 $("more").hidden=r.length<=st.n}
+// Trait des onglets : "snap" le place sans animation.
+function ink(id,snap){const el=$(id),b=el.querySelector("[aria-pressed=true]"),k=el.querySelector(".ink");if(!b)return;const l=b.offsetLeft,r=el.clientWidth-l-b.offsetWidth;k.className="ink"+(snap?"":l>=(parseFloat(k.style.left)||0)?" r":" l");k.style.left=l+"px";k.style.right=r+"px"}
 function controls(){const t=T[L];
-$("chips").innerHTML=[["",t.allL],...Object.entries(LV).map(([k,v])=>[k,v[i()]])].map(([k,l])=>`<button type="button" class="chip" data-lv="${k}" aria-pressed="${st.lv===k}">${esc(l)}</button>`).join("");
+$("chips").innerHTML=[["",t.allL],...Object.entries(LV).map(([k,v])=>[k,v[i()]])].map(([k,l])=>`<button type="button" class="chip" data-lv="${k}" aria-pressed="${st.lv===k}">${esc(l)}</button>`).join("")+'<i class="ink"></i>';ink("chips",true);
 const opt=(el,list,cur)=>el.innerHTML=list.map(([v,l])=>`<option value="${v}"${v===cur?" selected":""}>${esc(l)}</option>`).join("");
 const used=new Set(D.map(x=>x.cc));
 opt($("fc"),[["",t.allC],...Object.keys(C).filter(k=>used.has(k)).sort((a,b)=>C[a][i()].localeCompare(C[b][i()],L)).map(k=>[k,C[k][i()]])],st.c);
 opt($("fs"),[["",t.allS],...Object.entries(SC).map(([k,v])=>[k,v[i()]])],st.s)}
-function lang(l){L=l;$("trust").textContent=T[l].trust(D.length,new Set(D.map(x=>x.cc).filter(c=>c!=="EU")).size);try{localStorage.setItem("jo-lang",l)}catch(e){}document.documentElement.lang=l;$("lfr").setAttribute("aria-pressed",l==="fr");$("len").setAttribute("aria-pressed",l==="en");
+function lang(l){L=l;$("facts").textContent=T[l].facts(D.length,new Set(D.map(x=>x.cc).filter(c=>c!=="EU")).size);try{localStorage.setItem("jo-lang",l)}catch(e){}document.documentElement.lang=l;$("lfr").setAttribute("aria-pressed",l==="fr");$("len").setAttribute("aria-pressed",l==="en");ink("lang",!booted);booted=true;garland();
 document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[l][e.dataset.i]);document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=T[l][e.dataset.ip]);controls();wizard();render()}
 const reset=()=>{st.n=PAGE;render()};
 $("lfr").onclick=()=>lang("fr");$("len").onclick=()=>lang("en");
 $("sf").addEventListener("submit",e=>{e.preventDefault();st.q=$("q").value;reset()});
 $("q").addEventListener("input",e=>{st.q=e.target.value;reset()});
-$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(!b)return;st.lv=b.dataset.lv;controls();reset()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(!b)return;st.lv=b.dataset.lv;$("chips").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));ink("chips");b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});reset()});
 $("fc").addEventListener("change",e=>{st.c=e.target.value;reset()});
 $("fs").addEventListener("change",e=>{st.s=e.target.value;reset()});
 $("ff").addEventListener("change",e=>{st.f=e.target.checked;reset()});
 $("more").onclick=()=>{st.n+=PAGE;render()};
 
-$("wiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="wb"){wz.step=Math.max(0,wz.step-1);wizard();return}
-wz.a[b.dataset.k]=b.dataset.v;if(wz.step<3){wz.step++;wizard();return}
+const wfocus=()=>$("wiz").querySelector("h2").focus({preventScroll:true});
+$("wiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="wb"){wz.step=Math.max(0,wz.step-1);wizard();wfocus();return}
+wz.a[b.dataset.k]=b.dataset.v;if(wz.step<3){wz.step++;wizard();wfocus();return}
 st.m={...wz.a};Object.assign(st,{q:"",lv:"",c:"",s:"",f:false});sync2();wz.step=0;wizard();reset();$("res").scrollIntoView({behavior:"smooth",block:"start"})});
 $("res").addEventListener("click",e=>{if(e.target.id==="redo"){wz.step=0;wizard();$("wiz").scrollIntoView({behavior:"smooth",block:"center"})}if(e.target.id==="all"){st.m=null;reset()}});
 const sync2=()=>{$("q").value="";$("ff").checked=false;controls()};
+$("line").addEventListener("click",e=>{const b=e.target.closest(".fl");if(!b)return;st.m=null;st.c=b.dataset.c;controls();reset();document.querySelector(".tools").scrollIntoView({behavior:calm.matches?"auto":"smooth"})});
+document.querySelector(".hero").addEventListener("pointermove",e=>{if(calm.matches||e.pointerType!=="mouse")return;const dx=Math.max(-40,Math.min(40,e.clientX-px));px=e.clientX;for(const f of flags){const q=f.e.getBoundingClientRect(),d=Math.hypot(e.clientX-q.left-q.width/2,e.clientY-q.top-20);if(d<170)f.v-=dx*.07*(1-d/170)}if(!raf)raf=requestAnimationFrame(sway)});
+let lw=innerWidth;addEventListener("resize",()=>{if(innerWidth===lw)return;lw=innerWidth;garland();ink("chips",true);ink("lang",true)});
+document.fonts?.ready.then(()=>{ink("chips",true);ink("lang",true)});
 lang(L);
 }
 </script>
