@@ -153,20 +153,62 @@ footer p{margin:0 0 6px}
 </main>
 
 <footer><div class="col">
-  <p data-i="f1">Offres réelles relevées le 21 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.</p>
+  <p data-i="f1">Offres réelles relevées le 26 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.</p>
   <p data-i="f2">Niveau et secteur sont estimés par Job out à partir de l'intitulé.</p>
 </div></footer>
 
 <script>
 {
-const T={fr:{title:"Quels emplois en Europe sont faits pour vous ?",lead:"Répondez à 4 questions sur votre métier, votre niveau et vos langues. Nous vous montrons les vraies offres hors de France qui vous correspondent.",ask:"Quel poste cherchez-vous ?",c4:"30 secondes",c1:"Mis à jour chaque semaine",c2:"100 % gratuit",c3:"Sans inscription",trust:(n,c)=>n+" offres réelles dans "+c+" pays",ph:"Métier, entreprise, ville",go:"Rechercher",frOnly:"Francophones recherchés",more:"Voir plus d'offres",f1:"Offres réelles relevées le 21 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.",f2:"Niveau et secteur sont estimés par Job out à partir de l'intitulé.",allL:"Tous niveaux",allC:"Tous les pays",allS:"Tous les secteurs",n:k=>k+(k>1?" offres":" offre"),ago:d=>d<=0?"Aujourd'hui":d===1?"Hier":"Il y a "+d+" j",frTag:"Francophone",empty:"Aucune offre ne correspond. Essayez un autre mot-clé ou un autre filtre."},
-en:{title:"Which jobs in Europe are right for you?",lead:"Answer 4 questions about your field, level and languages. We show you the real jobs outside France that fit you.",ask:"What job are you looking for?",c4:"30 seconds",c1:"Updated every week",c2:"100% free",c3:"No sign-up",trust:(n,c)=>n+" real jobs in "+c+" countries",ph:"Job, company, city",go:"Search",frOnly:"French speakers wanted",more:"Show more jobs",f1:"Real jobs collected on 21 December 2026 from Indeed, LinkedIn, Workable and employers' career sites. Each link opens the original listing, where you apply directly.",f2:"Level and sector are estimated by Job out from the job title.",allL:"All levels",allC:"All countries",allS:"All sectors",n:k=>k+(k>1?" jobs":" job"),ago:d=>d<=0?"Today":d===1?"Yesterday":d+" days ago",frTag:"French speaker",empty:"No jobs match. Try another keyword or filter."}};
+const T={fr:{title:"Quels emplois en Europe sont faits pour vous ?",lead:"Répondez à 4 questions sur votre métier, votre niveau et vos langues. Nous vous montrons les vraies offres hors de France qui vous correspondent.",ask:"Quel poste cherchez-vous ?",c4:"30 secondes",c1:"Mis à jour chaque semaine",c2:"100 % gratuit",c3:"Sans inscription",trust:(n,c)=>n+" offres réelles dans "+c+" pays",ph:"Métier, entreprise, ville",go:"Rechercher",frOnly:"Francophones recherchés",more:"Voir plus d'offres",f1:"Offres réelles relevées le 26 décembre 2026 sur Indeed, LinkedIn, Workable et les sites carrières des employeurs. Chaque lien ouvre l'annonce d'origine, où vous postulez directement.",f2:"Niveau et secteur sont estimés par Job out à partir de l'intitulé.",allL:"Tous niveaux",allC:"Tous les pays",allS:"Tous les secteurs",n:k=>k+(k>1?" offres":" offre"),ago:d=>d<=0?"Aujourd'hui":d===1?"Hier":"Il y a "+d+" j",frTag:"Francophone",empty:"Aucune offre ne correspond. Essayez un autre mot-clé ou un autre filtre."},
+en:{title:"Which jobs in Europe are right for you?",lead:"Answer 4 questions about your field, level and languages. We show you the real jobs outside France that fit you.",ask:"What job are you looking for?",c4:"30 seconds",c1:"Updated every week",c2:"100% free",c3:"No sign-up",trust:(n,c)=>n+" real jobs in "+c+" countries",ph:"Job, company, city",go:"Search",frOnly:"French speakers wanted",more:"Show more jobs",f1:"Real jobs collected on 26 December 2026 from Indeed, LinkedIn, Workable and employers' career sites. Each link opens the original listing, where you apply directly.",f2:"Level and sector are estimated by Job out from the job title.",allL:"All levels",allC:"All countries",allS:"All sectors",n:k=>k+(k>1?" jobs":" job"),ago:d=>d<=0?"Today":d===1?"Yesterday":d+" days ago",frTag:"French speaker",empty:"No jobs match. Try another keyword or filter."}};
 const LV={nd:["Sans diplôme","No degree needed"],jr:["Débutant","Entry level"],md:["Confirmé","Experienced"],sr:["Expert","Senior / expert"]};
 const SC={hosp:["Hôtellerie-restauration","Hospitality"],log:["Logistique","Logistics"],cs:["Service client","Customer service"],sales:["Vente et marketing","Sales & marketing"],health:["Santé","Healthcare"],fin:["Finance","Finance"],tech:["Tech et IT","Tech & IT"],eng:["Ingénierie","Engineering"],mgmt:["Direction","Management"],edu:["Enseignement","Education"],admin:["Administration et RH","Admin & HR"],svc:["Services et sécurité","Services & security"]};
 const C={EU:["Télétravail (Europe)","Remote (Europe)"],BG:["Bulgarie","Bulgaria"],GR:["Grèce","Greece"],IT:["Italie","Italy"],PL:["Pologne","Poland"],DK:["Danemark","Denmark"],BE:["Belgique","Belgium"],DE:["Allemagne","Germany"],ES:["Espagne","Spain"],IE:["Irlande","Ireland"],LU:["Luxembourg","Luxembourg"],NL:["Pays-Bas","Netherlands"],PT:["Portugal","Portugal"],SE:["Suède","Sweden"],CH:["Suisse","Switzerland"]};
 // [title, company, city, country, sector, level, posted, url, French wanted]
 const RAW=[
+["French-Speaking Customer Service Representative", "Savior Artigos Têxteis", "Braga", "PT", "cs", "nd", "2026-12-25", "https://www.linkedin.com/jobs/view/4504258055", 1],
+["Inside Sales Representative (French Speaker)", "Webfleet", "Barcelone", "ES", "sales", "jr", "2026-12-24", "https://bridgestone.wd5.myworkdayjobs.com/WF_External_Careers/job/Spain-Barcelona/Inside-Sales-Representative--French-Speaker-_2026_30968", 1],
+["Sales Representative (French Speaker) - Fever Originals", "Fever", "Madrid", "ES", "sales", "jr", "2026-12-24", "https://job-boards.eu.greenhouse.io/feverup/jobs/5088705101", 1],
+["French-Speaking TechSupport Agent", "Savior Artigos Têxteis", "Porto", "PT", "cs", "nd", "2026-12-24", "https://www.linkedin.com/jobs/view/4504983613", 1],
+["French-Speaking Helpdesk Support", "FH Collective", "Porto", "PT", "cs", "nd", "2026-12-24", "https://www.careers-page.com/fh-collective/job/3W3VRV5W", 1],
+["French-Speaking Customer Service Advisor", "FH Collective", "Braga", "PT", "cs", "nd", "2026-12-24", "https://www.careers-page.com/fh-collective/job/7X57XX75", 1],
+["Content Moderator - French Market", "FH Collective", "Luxembourg", "LU", "cs", "nd", "2026-12-24", "https://www.careers-page.com/fh-collective/job/L43W35W5", 1],
+["Account Manager - French Market", "FH Collective", "Luxembourg", "LU", "sales", "jr", "2026-12-24", "https://www.careers-page.com/fh-collective/job/QXRWR84R", 1],
+["Customer Support Representative (French Market)", "FH Collective", "Luxembourg", "LU", "cs", "nd", "2026-12-24", "https://www.careers-page.com/fh-collective/job/63W9W55W", 1],
+["Business Developer - French Speaking", "Ebury", "Bruxelles", "BE", "fin", "md", "2026-12-24", "https://job-boards.eu.greenhouse.io/ebury/jobs/5088722101", 1],
+["Customer Support Specialist - French Speaker", "American Express", "Madrid", "ES", "cs", "nd", "2026-12-23", "https://es.indeed.com/viewjob?jk=2f299277879d1f97", 1],
+["Customer Care Professional French speaker", "American Express", "Madrid", "ES", "cs", "jr", "2026-12-23", "https://es.indeed.com/viewjob?jk=c341b8e6ceeab76d", 1],
+["Data Analyst Intern - French speaker", "Morningstar", "Madrid", "ES", "fin", "jr", "2026-12-23", "https://morningstar.wd5.myworkdayjobs.com/morningstar/job/Madrid/Data-Analyst-Intern---French-speaker_REQ-059247", 1],
+["Payroll Director - French Speaker", "Adsearch", "Barcelone", "ES", "admin", "sr", "2026-12-23", "https://www.linkedin.com/jobs/view/4505922953", 1],
+["Avocat d'affaires senior - French Speaker", "Adsearch Legal", "Barcelone", "ES", "admin", "sr", "2026-12-23", "https://www.linkedin.com/jobs/view/4505945077", 1],
+["(French-speaking) User Support Coordinator", "Nexusbal", "Thessalonique", "GR", "cs", "nd", "2026-12-23", "https://www.careers-page.com/cbtalents-12/job/L3X4944V", 1],
+["(French-speaking) Client Success Advisor", "Nexusbal", "Athènes", "GR", "cs", "jr", "2026-12-23", "https://www.careers-page.com/cbtalents-12/job/QV567V98", 1],
+["(French-speaking) Customer Support Agent", "Nexusbal", "La Canée", "GR", "cs", "nd", "2026-12-23", "https://www.careers-page.com/cbtalents-12/job/LR8YW58X", 1],
+["Account Manager Channel Sales - french speaking", "Myra Security", "Munich", "DE", "sales", "md", "2026-12-23", "https://myra.jobs.personio.de/job/2949965", 1],
+["Pre Sales Engineer - french speaking", "Myra Security", "Munich", "DE", "tech", "md", "2026-12-23", "https://myra.jobs.personio.de/job/2950001", 1],
+["French-speaking Social Media Project", "Nordicrecruiters", "", "IT", "sales", "jr", "2026-12-23", "https://www.careers-page.com/nordicrecruiters/job/7XX8W34X", 1],
+["Inside Sales (German or French Speaking)", "UNOX", "Padoue", "IT", "sales", "jr", "2026-12-23", "https://www.linkedin.com/jobs/view/4503550497", 1],
+["Broker Service Desk Officer (French speaker)", "AIG", "Madrid", "ES", "fin", "jr", "2026-12-22", "https://aig.wd1.myworkdayjobs.com/aig/job/Madrid/Broker-Service-Desk-Officer--French-speaker-_JR2602906-1", 1],
+["Key Account Coordinator (French Speaker)", "Beeline Group", "Barcelone", "ES", "sales", "md", "2026-12-22", "https://jobs.beeline-group.com/job/Barcelona-Key-Account-Coordinator-%28French-Speaker%29-Cata-08002/1468645833/", 1],
+["Representative Agent (French & German Speaker)", "MTS Globe", "Alicante", "ES", "hosp", "nd", "2026-12-22", "https://mts-careers.talentclue.com/node/131242662/445", 1],
+["Sales consultant - French speaker", "Tenth Revolution Group", "Barcelone", "ES", "sales", "jr", "2026-12-22", "https://www.linkedin.com/jobs/view/4503509673", 1],
+["Customer Service - French Speaker", "IQVIA", "Madrid", "ES", "cs", "nd", "2026-12-22", "https://iqvia.wd1.myworkdayjobs.com/IQVIA/job/Madrid-Spain/Customer-Service--French-Speaker--Madrid-_R1570768", 1],
+["Outbound Calls French Market - French Native Speaker", "IQVIA", "Madrid", "ES", "cs", "nd", "2026-12-22", "https://iqvia.wd1.myworkdayjobs.com/IQVIA/job/Madrid-Spain/Outbound-Calls-French-Market---French-Native-Speaker_R1582734", 1],
+["Marketing & Media Partnerships Intern - French Speaker", "Weekendesk", "Barcelone", "ES", "sales", "jr", "2026-12-22", "https://www.linkedin.com/jobs/view/4503518022", 1],
+["Senior Relationship Manager - Private Banking - French Market", "BIL", "Luxembourg", "LU", "fin", "sr", "2026-12-22", "https://www.linkedin.com/jobs/view/4505170095/", 1],
+["Account Executive (French Speaking), Uber Eats SMB", "Uber", "", "BE", "sales", "md", "2026-12-22", "https://be.indeed.com/viewjob?jk=38a5986d741f23fa", 1],
+["Enterprise Account Manager, Customer Success (French-speaking)", "Deskbird", "Berlin", "DE", "sales", "md", "2026-12-22", "https://www.linkedin.com/jobs/view/4505419181", 1],
+["Junior Operation Cash Specialist", "UBP", "Genève", "CH", "fin", "jr", "2026-12-22", "https://to.indeed.com/aaxx2b77s29g", 1],
+["Community Builder internship - French speaker", "Confidentiel", "Barcelone", "ES", "sales", "jr", "2026-12-21", "https://www.linkedin.com/jobs/view/4503111595", 1],
+["French-Speaking Java Developer (2)", "KCS iT", "Lisbonne", "PT", "tech", "md", "2026-12-21", "https://www.linkedin.com/jobs/view/4504025702", 1],
+["External Auditor Intern 2027 - French & English", "Grant Thornton Luxembourg", "Luxembourg", "LU", "fin", "jr", "2026-12-21", "https://www.linkedin.com/jobs/view/4504029135/", 1],
+["French-Speaking Technical Sales Specialist", "Undelucram", "Athènes", "GR", "sales", "jr", "2026-12-21", "https://www.linkedin.com/jobs/view/4503677283/", 1],
+["French-speaking Customer Expert (Norton Motorcycles)", "Undelucram", "Athènes", "GR", "cs", "nd", "2026-12-21", "https://www.linkedin.com/jobs/view/4503682164/", 1],
+["Senior Supplier Manager (French or German speaking)", "Get-e", "Hoofddorp", "NL", "log", "sr", "2026-12-21", "https://t.gohiring.com/h/96644b3076332bbe5fab349bbbaa630683b40e2e80267a7266f2c31605182c18?source=Indeed", 1],
+["TikTok Shop - Acquisition Manager, French Speaking", "TikTok", "Amsterdam", "NL", "sales", "md", "2026-12-21", "https://www.linkedin.com/jobs/view/4504058680/", 1],
+["Assistant Dining Room Manager - French Speaking", "Costa Croisières", "Gênes", "IT", "hosp", "md", "2026-12-21", "https://www.linkedin.com/jobs/view/4504050528", 1],
 ["Solution Engineer III (French Speaking)", "PreSales Collective", "Lisbonne", "PT", "tech", "sr", "2026-12-19", "https://www.linkedin.com/jobs/view/4502575713", 1],
+["Customer Service Representative French Speaking", "Kamphorst Personeel", "De Klomp", "NL", "cs", "nd", "2026-12-19", "https://easyapply.jobs/r/7LxHH2728OSI571n94z0", 1],
 ["Account Executive, Network Growth - French Speaker", "EcoVadis", "Barcelone", "ES", "sales", "jr", "2026-12-18", "https://jobs.smartrecruiters.com/ecovadis/744000167802018-account-executive-network-growth-french-speaker", 1],
 ["Distillery Brand Ambassador (French or German Speaking)", "Irish Distillers", "Midleton", "IE", "hosp", "nd", "2026-12-18", "https://pernodricard.wd3.myworkdayjobs.com/pernod-ricard/job/Cork/Midleton-Distillery-Experience-Brand-Ambassador--French-or-German-Speaking-_JR-055988", 1],
 ["MLOps Engineer (English and French)", "Intetics", "Télétravail", "LU", "tech", "md", "2026-12-18", "https://jobs.workable.com/view/aSjT43T3tqH8sTjqCfjabs/remote-mlops-engineer-(english-and-french)-in-luxembourg-at-intetics", 1],
@@ -176,6 +218,7 @@ const RAW=[
 ["Data Engineer (English and French)", "Intetics", "Télétravail", "LU", "tech", "md", "2026-12-18", "https://jobs.workable.com/view/xtTY7XwBJKCCtpFexWJeXj/remote-data-engineer-(english-and-french)-in-luxembourg-at-intetics", 1],
 ["Frontend Developer, Data Visualisation (English and French)", "Intetics", "Télétravail", "LU", "tech", "md", "2026-12-18", "https://jobs.workable.com/view/8fwYbEqcbk7KqTXDFADYEj/remote-frontend-developer-(data-visualisation)-(english-and-french)-in-luxembourg-at-intetics", 1],
 ["Analytics Engineer / BI Developer (English and French)", "Intetics", "Télétravail", "LU", "tech", "md", "2026-12-18", "https://jobs.workable.com/view/fsM4AMC6BZjK7tgciiBMX4/remote-analytics-engineer-%2F-bi-developer-(english-and-french)-in-luxembourg-at-intetics", 1],
+["Accounting Administrator", "CEVA Logistics", "Meyrin", "CH", "fin", "jr", "2026-12-17", "https://to.indeed.com/aafvtwcjryhl", 1],
 ["Customer Success Manager French Speaker", "Speexx", "Madrid", "ES", "sales", "md", "2026-12-16", "https://jobs.workable.com/view/bx5TLVjVPxKbvfAfnMbBXE/remote-customer-success-manager-french-speaker-(m%2Ff%2Fd)---spain-in-madrid-at-speexx", 1],
 ["Tour Guide (French Speakers)", "Guydeez", "Cadix", "ES", "hosp", "nd", "2026-12-16", "https://es.indeed.com/viewjob?jk=295da9a782d93f28", 1],
 ["Customer Service Representative - French Speaking", "nomadify", "Porto", "PT", "cs", "nd", "2026-12-16", "https://www.careers-page.com/nomadify/job/RY7XW9VR", 1],
@@ -195,6 +238,7 @@ const RAW=[
 ["Onboarding Project Manager (French-speaking), Pension & Savings", "G+D Netcetera", "Zurich", "CH", "fin", "md", "2026-12-16", "https://jobs.workable.com/view/f8TJeFBN7HkUYeoaUswsAv/hybrid-onboarding-project-manager-(french-speaking)%2C-private-pension-%26-savings-in-z%C3%BCrich-at-g%2Bd-netcetera", 1],
 ["Remarketing Intern (French Speaking)", "Gowago", "Rümlang", "CH", "sales", "jr", "2026-12-16", "https://join.com/companies/gowago/17046015-remarketing-intern-french-speaking", 1],
 ["French-Speaking Telesales Representative", "Savior Artigos Têxteis", "Lisbonne", "PT", "sales", "nd", "2026-12-15", "https://www.linkedin.com/jobs/view/4501841661", 1],
+["Master commercial", "OverMindIA", "Genève", "CH", "sales", "md", "2026-12-15", "https://to.indeed.com/aavfkccgb6pn", 1],
 ["Sales Development Representative - French Speaker (2)", "Huzzle", "Télétravail", "ES", "sales", "jr", "2026-12-14", "https://jobs.workable.com/view/7JSUwzWm4Yn4qZf7kqSrLG/remote-sales-development-representative---french-speaker-in-spain-at-huzzle", 1],
 ["Operations & Client Relations Executive - French speaker", "Tour Partner Group", "Palma de Majorque", "ES", "hosp", "jr", "2026-12-14", "https://careers.tourpartnergroup.com/jobs/8880240-operations-client-relations-executive-french-speaker", 1],
 ["RevOps Specialist - French Speaker", "European Sales Group", "Barcelone", "ES", "sales", "md", "2026-12-14", "https://esg.teamtailor.com/jobs/8880902-revops-specialist-french-speaker-m-f", 1],
@@ -282,6 +326,7 @@ const RAW=[
 ["French-Speaking Sales Professionals", "Cross Border Talents", "Athènes", "GR", "sales", "jr", "2026-12-08", "https://www.careers-page.com/cross-border-talents-23/job/RYW457VX", 1],
 ["French Speaking Sales Team Member", "Portugal Realty", "Leiria", "PT", "sales", "jr", "2026-12-08", "https://www.linkedin.com/jobs/view/4499824552", 1],
 ["Junior Sales Specialist, Automotive Fintech (French-speaking)", "Gowago", "Zurich", "CH", "sales", "jr", "2026-12-08", "https://join.com/companies/gowago/17023842-junior-sales-specialist-automotive-fintech-french-speaking", 1],
+["Assistant·e administratif·ve (remplacement)", "KPMG", "Genève", "CH", "admin", "jr", "2026-12-08", "https://to.indeed.com/aazbjhgps2zd", 1],
 ["Especialista sénior en Marketing Digital y Analítica bilingüe francés", "Transac World", "Barcelone", "ES", "sales", "sr", "2026-12-07", "https://to.indeed.com/aaxjpk62tyww", 1],
 ["Head of Development", "Wrknest", "Stockholm", "SE", "mgmt", "sr", "2026-12-07", "https://to.indeed.com/aattvsqr2qyr", 0],
 ["French Speaking Technical Support", "Efficio", "Télétravail", "PT", "cs", "jr", "2026-12-07", "https://pt.indeed.com/viewjob?jk=464a83316f2cc38b", 1],
@@ -309,6 +354,7 @@ const RAW=[
 ["Financial Controller - French speaking", "Artemis Human Capital", "Dublin", "IE", "fin", "sr", "2026-12-02", "https://www.linkedin.com/jobs/view/4496918073", 1],
 ["Agent d'entretien bilingue français", "ISOGROUPE", "Luxembourg", "LU", "svc", "nd", "2026-12-02", "https://lu.indeed.com/viewjob?jk=db106b6326b30c91", 1],
 ["Customer Service Account Representative (French, German or Spanish)", "Intralox", "Hollande-Septentrionale", "NL", "cs", "jr", "2026-12-02", "https://www.linkedin.com/jobs/view/4497687350", 1],
+["Pension Fund Assistant", "CERN", "Genève", "CH", "admin", "jr", "2026-12-02", "https://to.indeed.com/aaygpc2dmngg", 1],
 ["Barman/maid", "Geneva Marriott Hotel", "Genève", "CH", "hosp", "nd", "2026-12-01", "https://to.indeed.com/aasjqsdj78nv", 1],
 ["Téléconseiller vente - marché français", "Papernest", "Barcelone", "ES", "sales", "nd", "2026-12-01", "https://to.indeed.com/aav8mhf98bgh", 1],
 ["Graduate Consultant - French (XM)", "Capventis", "Dublin", "IE", "sales", "jr", "2026-12-01", "https://to.indeed.com/aa7npzbbhpfw", 1],
@@ -328,26 +374,7 @@ const RAW=[
 ["Data Migrations Specialist (French/Italian Speaking)", "Clio", "Dublin", "IE", "tech", "md", "2026-11-27", "https://clio.wd3.myworkdayjobs.com/ClioCareerSite/job/Dublin/Intermediate-Data-Migrations-Specialist_REQ-5691", 1],
 ["Customer Success Manager (English & German/French Speaker)", "Corsearch", "Munich", "DE", "sales", "md", "2026-11-27", "https://careers.corsearch.com/jobs/8807950-customer-success-manager-english-german-french-speaker", 1],
 ["French Technical Support Specialist", "Konecta", "Lisbonne", "PT", "cs", "jr", "2026-11-26", "https://to.indeed.com/aam8qnbmkrvd", 1],
-["French-Speaking Business Analyst", "PrimeIT", "Porto", "PT", "tech", "md", "2026-11-26", "https://www.linkedin.com/jobs/view/4493832325", 1],
-["French-Speaking Sales Experts for Microsoft", "TP Greece", "Athènes", "GR", "sales", "jr", "2026-11-25", "https://jobs.workable.com/view/7cADsL4dphhtsYvbqHg6uN/french-speaking-sales-experts-for-microsoft-in-athens-at-tp-greece", 1],
-["French-speaking B2B Sales Experts for Dyson", "TP Greece", "Athènes", "GR", "sales", "jr", "2026-11-25", "https://jobs.workable.com/view/a3n5tSj4kvHNyvSDJR7jvC/french-speaking-b2b-sales-experts-for-dyson-in-athens-at-tp-greece", 1],
-["Guest Experience Assistant - French or Portuguese Speaker", "Ukio", "Barcelone", "ES", "hosp", "jr", "2026-11-25", "https://jobs.workable.com/view/bKedcTbWG7cGnWEaDEDPDD/hybrid-guest-experience-assistant---french-or-portuguese-speaker-in-barcelona-at-ukio", 1],
-["Prospect Development Representative (French Speaker)", "SAS", "Madrid", "ES", "sales", "jr", "2026-11-25", "https://es.indeed.com/viewjob?jk=4eda4456ea90056f", 1],
-["Editorial Lead - French speaker", "Fever", "Madrid", "ES", "sales", "sr", "2026-11-25", "https://es.indeed.com/viewjob?jk=5eb3eb3fdc182331", 1],
-["Engineering Lead - French speaker", "Fever", "Madrid", "ES", "tech", "sr", "2026-11-25", "https://es.indeed.com/viewjob?jk=a6624e898b342dfd", 1],
-["Software Engineer / Senior Software Engineer – Portfolio Analysis", "SimCorp", "Copenhague", "DK", "tech", "sr", "2026-11-25", "https://simcorp.wd3.myworkdayjobs.com/SimCorp_Jobs/job/Copenhagen/POS18-Senior-Software-Engineer---DK_R-212839", 0],
-["Sr. Customer Success Manager (French Speaking)", "Constructor", "Télétravail", "EU", "sales", "sr", "2026-11-25", "https://jobs.ashbyhq.com/constructor/69ab5260-237f-4426-991f-be8949170f68", 1],
-["Senior Site Reliability Engineer (m/w/d)", "CloudFactory", "Berlin", "DE", "tech", "sr", "2026-11-24", "https://to.indeed.com/aaghyqz9pxg8", 0],
-["Senior Fund Accountant", "TMF Group", "Luxembourg", "LU", "fin", "sr", "2026-11-24", "https://to.indeed.com/aa4xlgpmhcjr", 0],
-["French Speaking Accountant", "Zimina Consulting", "Lisbonne", "PT", "fin", "md", "2026-11-24", "https://jobs.workable.com/view/gtZHHNCaZ41afEf5QKmtUy/remote-french-speaking-accountant-in-lisbon-at-zimina-consulting", 1],
-["Senior French Speaking Customer Operations Agent", "FNZ", "Dublin", "IE", "fin", "md", "2026-11-24", "https://www.linkedin.com/jobs/view/4411550687", 1],
-["Customer Excellence & Medical Solution (French speaking)", "Baker Finn Recruitment", "Cork", "IE", "health", "md", "2026-11-24", "https://www.linkedin.com/jobs/view/4494116972", 1],
-["Dispatcheur transport bilingue français/allemand", "Start People", "Luxembourg", "LU", "log", "jr", "2026-11-24", "https://www.linkedin.com/jobs/view/4485330737", 1],
-["QA Engineer", "BankID", "Stockholm", "SE", "tech", "md", "2026-11-23", "https://to.indeed.com/aa4qc8dyp9sb", 0],
-["Community Manager – French Speaking (CDD 12 mois)", "Reddit", "Télétravail", "IE", "sales", "md", "2026-11-23", "https://ie.indeed.com/viewjob?jk=9db76640e67cbbb8", 1],
-["Sales internship - French / Dutch speaking", "Droppery", "Amsterdam", "NL", "sales", "jr", "2026-11-23", "https://join.com/companies/droppery/17023262-sales-internship-french-dutch-speaking-i-fr-and-nl", 1],
-["Senior Recruiter - French speaker", "AMS", "Varsovie", "PL", "admin", "sr", "2026-11-23", "https://pl.indeed.com/viewjob?jk=ef09f1eafd92fa7c", 1],
-["Employé de commerce bilingue français-anglais 100 %", "jobcourier.ch", "Jura", "CH", "admin", "jr", "2026-11-21", "https://www.linkedin.com/jobs/view/4499650039", 1]];
+["French-Speaking Business Analyst", "PrimeIT", "Porto", "PT", "tech", "md", "2026-11-26", "https://www.linkedin.com/jobs/view/4493832325", 1]];
 const vt=(a,b,c)=>`<rect width="640" height="480" fill="${b}"/><rect width="213.3" height="480" fill="${a}"/><rect x="426.7" width="213.3" height="480" fill="${c}"/>`;
 const ht=(a,b,c)=>`<rect width="640" height="480" fill="${b}"/><rect width="640" height="160" fill="${a}"/><rect y="320" width="640" height="160" fill="${c}"/>`;
 const nord=(bg,fg,inner)=>`<rect width="640" height="480" fill="${bg}"/><rect x="176" width="96" height="480" fill="${fg}"/><rect y="192" width="640" height="96" fill="${fg}"/>${inner||""}`;
