@@ -1,0 +1,8 @@
+{
+  "name": "jobout-cv",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild worker.js --bundle --format=esm --platform=browser --minify --outfile=dist/worker.js" },
+  "dependencies": { "@anthropic-ai/sdk": "1.25.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
